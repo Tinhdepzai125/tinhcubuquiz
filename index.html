@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trạm quiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0d0d10;--card:#18181d;--fg:#f6f3ea;--mut:#aaa7b4;--line:#3a3944;--red:#f0233c;--yel:#ffe14a;--ok:#2fe38a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--fg);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:hidden;
+ background:linear-gradient(162deg,var(--red) 0 150px,var(--fg) 150px 157px,transparent 157px) no-repeat,radial-gradient(#ffffff14 1.5px,transparent 1.6px) 0 0/14px 14px,var(--bg)}
+main{max-width:620px;margin:auto;padding:20px max(18px,env(safe-area-inset-right,0px)) 40px max(18px,env(safe-area-inset-left,0px))}
+h1,h2,.main{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:800}
+h1{font-size:clamp(42px,12vw,64px);line-height:1.1;text-transform:uppercase;margin:12px 0 28px;transform:rotate(-4deg);text-shadow:4px 4px 0 var(--bg),7px 7px 0 var(--red)}
+h2{font-size:24px;line-height:1.3;margin:26px 0 10px;border-left:10px solid var(--red);padding-left:10px;transform:skewX(-4deg)}
+p{margin:8px 0}.m{color:var(--mut);font-size:14px;width:fit-content;max-width:100%;background:var(--bg);padding:2px 8px}
+button{font:600 16px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:0;padding:13px 16px;cursor:pointer;text-align:left;box-shadow:5px 5px 0 #000;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .12s,border-color .12s}
+button:enabled:hover{border-color:var(--red);transform:translateX(6px)}button:enabled:active{transform:translate(3px,3px)}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:-6px}button:disabled{cursor:default;color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.g button{text-align:center}
+.s{display:grid;gap:12px;margin-top:14px;animation:in .25s ease-out}
+.s>button{min-width:0;overflow-wrap:anywhere}
+@keyframes in{from{transform:translateX(24px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.main{background:var(--red);border-color:var(--red);color:#fff;text-align:center;font-size:24px}
+.back{font-size:13px;padding:6px 22px 6px 12px;background:var(--bg);border-color:var(--fg)}
+.quizzes{counter-reset:q}.quizzes button{counter-increment:q;display:flex;align-items:center;gap:14px;padding-block:18px;border-left:8px solid var(--red)}
+.quizzes button::before{content:counter(q,decimal-leading-zero);font:italic 800 38px/1 "Barlow Condensed",Impact,sans-serif;color:var(--yel)}
+button.ok{background:var(--ok);border-color:var(--ok);color:#06240f}
+button.no{background:var(--red);border-color:var(--red);color:#fff}
+.bar{height:10px;background:var(--line);margin:18px 0;transform:skewX(-30deg)}.bar i{display:block;height:100%;background:var(--yel)}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}td:last-child{text-align:right;font-weight:700;color:var(--yel);white-space:nowrap}
+</style>
+<main id="app"></main>
+<script>
+let Q=[],T=[],TITLE='',KEY='';
+const $=document.getElementById('app');
+let W=new Set(),D=new Set();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({w:[...W],d:[...D]}))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function el(t,txt,cls,on){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(on)e.onclick=on;return e}
+const add=(p,...c)=>(p.append(...c),p);
+function home(){
+ $.replaceChildren(el('button','← Trạm quiz','back',hub),el('h1',TITLE),el('p',`Đã từng trả lời đúng ${D.size}/${Q.length} · đang yếu ${W.size} câu`,'m'));
+ $.append(el('h2','1. Học theo chặng 10 câu'),el('p','Sai câu nào thì câu đó quay lại, đúng hết mới qua chặng.','m'));
+ const g=el('div',null,'g');
+ for(let i=0;i<Q.length;i+=10){const part=Q.slice(i,i+10),n=part.filter(q=>D.has(q.n)&&!W.has(q.n)).length;g.append(el('button',`Câu ${i+1}–${i+part.length} (${n}/${part.length})`,n==part.length?'ok':'',()=>run(part,true)))}
+ $.append(g,el('h2','2. Kiểm tra lại'));
+ const s=el('div',null,'s');
+ s.append(el('button',`Thi thử ${Q.length} câu, trộn thứ tự`,'main',()=>run(mix(Q),false)));
+ const w=el('button',`Cày câu yếu (${W.size})`,'',()=>run(mix(Q.filter(q=>W.has(q.n))),true));w.disabled=!W.size;
+ add(s,w,el('button','Bảng mẹo nhồi','',tips));$.append(s);
+ scrollTo(0,0)
+}
+function run(list,loop){
+ let queue=[...list],done=0,first=0,total=list.length,seen=new Set();
+ const next=()=>{
+  if(!queue.length){$.replaceChildren(el('h1','Xong'),el('p',`Đúng ngay lần đầu: ${first}/${total}`),el('p',first==total?'Thuộc sạch. Ngủ một giấc rồi làm lại cho chắc.':'Câu sai đã vào mục “Cày câu yếu”.','m'),add(el('div',null,'s'),el('button','Về trang chính','main',home)));return}
+  const q=queue.shift(),b=el('div',null,'bar'),i=el('i');i.style.width=done/total*100+'%';b.append(i);
+  const s=el('div',null,'s'),fb=el('div',null,'s');fb.setAttribute('aria-live','polite');
+  const btns=mix(q.o.map((t,k)=>({t,k}))).map(o=>{const x=el('button',o.t,'',()=>{
+    const ok=o.k==q.a;btns.forEach(([y,k])=>{y.disabled=true;if(k==q.a)y.className='ok'});if(!ok)x.className='no';
+    if(!seen.has(q.n)){seen.add(q.n);if(ok){first++;D.add(q.n);W.delete(q.n)}else W.add(q.n)}
+    if(ok||!loop)done++;else queue.splice(Math.min(3,queue.length),0,q);save();
+    const nx=el('button','Câu tiếp','main',next);
+    fb.append(el('p',ok?'Đúng.':'Sai. Đọc to đáp án xanh một lần rồi qua câu khác.'));
+    if(q.note)fb.append(el('p',q.note,'m'));fb.append(nx);nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest'})});
+   return[x,o.k]});
+  btns.forEach(([x])=>s.append(x));
+  $.replaceChildren(el('button','← Thoát','back',home),b,el('p',`Câu ${q.n} · còn ${queue.length+1} lượt`,'m'),el('h2',q.q),s,fb);scrollTo(0,0)
+ };next()
+}
+function tips(){
+ const t=el('table');
+ const nums={};Q.filter(q=>q.o.every(o=>/^\d+$/.test(o))).forEach(q=>(nums[q.o[q.a]]??=[]).push(q));
+ Object.keys(nums).sort((a,b)=>a-b).forEach(k=>nums[k].forEach(q=>{const r=t.insertRow();r.insertCell().textContent=`${q.n}. ${q.q}`;r.insertCell().textContent=k}));
+ $.replaceChildren(el('button','← Về','back',home),el('h1','Mẹo nhồi'));
+ T.forEach(([h,p])=>$.append(el('h2',h),el('p',p)));
+ if(t.rows.length)$.append(el('h2','Câu trả lời bằng con số (xếp theo đáp án)'),t);
+ $.append(el('h2','Lịch nhồi'),el('p','Làm hết các chặng → cày câu yếu → thi thử. Trước khi ngủ làm lại câu yếu, sáng dậy thi thử lần nữa.'));
+ scrollTo(0,0)
+}
+async function list(){
+ if(location.hostname.endsWith('.github.io')){
+  const user=location.hostname.split('.')[0],dir=location.pathname.replace(/[^/]*$/,'').split('/').filter(Boolean);
+  const repo=dir.length?dir.shift():location.hostname;
+  const r=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${[...dir,'quiz'].join('/')}`);
+  if(!r.ok)throw Error('GitHub trả lỗi '+r.status);
+  return (await r.json()).map(f=>f.name)
+ }
+ const r=await fetch('quiz/',{cache:'no-store'});
+ if(!r.ok)throw Error('Không đọc được folder quiz ('+r.status+')');
+ const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+ return [...doc.querySelectorAll('a[href]')].map(a=>decodeURIComponent(a.getAttribute('href')))
+}
+function open_(name,data){
+ Q=data.questions;T=data.tips||[];TITLE=data.title||name;KEY='quiz:'+name;W=new Set();D=new Set();
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');W=new Set(s.w);D=new Set(s.d)}catch(e){}
+ home()
+}
+async function hub(){
+ const box=el('div',null,'s quizzes');
+ $.replaceChildren(el('h1','Trạm quiz'),el('p','Bỏ file vào folder quiz rồi tải lại trang.','m'),box);
+ try{
+  const names=(await list()).filter(n=>/^[^/?#]+\.(json|html)$/i.test(n)).sort();
+  if(!names.length)box.append(el('p','Folder quiz đang trống.'));
+  for(const name of names){
+   const url='quiz/'+encodeURIComponent(name);
+   if(/html$/i.test(name)){box.append(el('button',name.replace(/\.html$/i,''),'',()=>location.href=url));continue}
+   const btn=el('button',name);box.append(btn);
+   try{
+    const data=await(await fetch(url,{cache:'no-store'})).json();
+    if(!data.questions.every(q=>q.o[q.a]!==undefined))throw 0;
+    btn.textContent=`${data.title||name} · ${data.questions.length} câu`;btn.onclick=()=>open_(name,data)
+   }catch(e){btn.textContent=name+' · file lỗi';btn.disabled=true}
+  }
+ }catch(e){box.append(el('p',e.message+'. Mở trang qua server (xem HUONG-DAN.txt), đừng bấm mở file trực tiếp.'))}
+}
+hub();
+</script>
