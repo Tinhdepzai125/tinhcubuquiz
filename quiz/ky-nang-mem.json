@@ -1,0 +1,680 @@
+{
+ "title": "Kỹ năng mềm",
+ "questions": [
+  {
+   "n": 1,
+   "q": "Kỹ năng mềm là gì?",
+   "o": [
+    "Là khả năng hòa nhập, hành vi ứng xử áp dụng được áp dụng vào việc giao tiếp giữa người với người",
+    "Là một trong những nhóm kiến thức rất khó truyền dạy bởi nó có tính cá nhân hoá rất cao",
+    "Là từ để chỉ sự mềm dẻo, khéo léo, dễ dàng thay đổi hình dạng, tính chất",
+    "Là việc trình bày, chia sẻ về một chủ đề nào đó trước một nhóm người"
+   ],
+   "a": 0
+  },
+  {
+   "n": 2,
+   "q": "Kỹ năng mềm bao gồm những vai trò nào?",
+   "o": [
+    "Gây ấn tượng và thiện cảm và niềm tin. Tạo ra tính kết nối. Giúp giải quyết vấn đề nhanh chóng. Gia tăng giá trị. Cải thiện chất lượng sống",
+    "Gây ấn tượng và thiện cảm và niềm tin. Tạo ra tính kết nối. Giúp giải quyết vấn đề nhanh chóng. Gia tăng giá trị",
+    "Tạo ra tính kết nối. Giúp giải quyết vấn đề nhanh chóng. Gia tăng giá trị. Cải thiện chất lượng sống",
+    "Gây ấn tượng và thiện cảm và niềm tin. Tạo ra tính kết nối. Cải thiện chất lượng sống"
+   ],
+   "a": 0
+  },
+  {
+   "n": 3,
+   "q": "Đâu không phải là kỹ năng mềm?",
+   "o": [
+    "Làm việc nhóm",
+    "Kỹ năng giao tiếp",
+    "Kỹ năng thuyết trình",
+    "Kỹ năng kỹ thuật và thao tác nghề nghiệp"
+   ],
+   "a": 3
+  },
+  {
+   "n": 4,
+   "q": "Đâu không phải kỹ năng mềm quan trọng?",
+   "o": [
+    "Kỹ năng thuyết phục, truyền đạt",
+    "Kỹ năng lập kế hoạch",
+    "Kỹ năng mềm ảnh hưởng bởi môi trường sống",
+    "Kỹ năng tìm kiếm và học hỏi"
+   ],
+   "a": 2
+  },
+  {
+   "n": 5,
+   "q": "Kỹ năng mềm có bao nhiêu đặc điểm riêng?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "a": 1
+  },
+  {
+   "n": 6,
+   "q": "Kỹ năng học tập là gì?",
+   "o": [
+    "Là việc vận dụng kiến thức đã có để thực hiện một nhiệm vụ nào đó trong cuộc sống. Kỹ năng hình thành khi bạn đã có sẵn kiên thức nền nhất định, và phải được áp dụng nó vào thực tiễn",
+    "Là những kỹ năng bạn cần để cho phép bạn nghiên cứu và học hiệu quả - chúng là một bộ phận quan trọng của kỹ năng sống được chuyển nhượng",
+    "Là khả năng hòa nhập, hành vi ứng xử áp dụng được áp dụng vào việc giao tiếp giữa người với người",
+    "Là một trong những nhóm kiến thức rất khó truyền dạy bởi nó có tính cá nhân hoá rất cao"
+   ],
+   "a": 1
+  },
+  {
+   "n": 7,
+   "q": "Để học tập tốt thì người học phải thực hiện những loại nhiệm vụ cơ bản nào?",
+   "o": [
+    "Nhận thức nội dung học vấn. Giao tiếp và quan hệ xã hội trong học tập và các hoạt động hỗ trợ học tập",
+    "Quản lý việc học của mình. Giao tiếp và quan hệ xã hội trong học tập và các hoạt động hỗ trợ học tập",
+    "Giao tiếp và quan hệ xã hội trong học tập và các hoạt động hỗ trợ học tập",
+    "Nhận thức nội dung học vấn. Quản lý việc học của mình. Giao tiếp và quan hệ xã hội trong học tập và các hoạt động hỗ trợ học tập"
+   ],
+   "a": 3
+  },
+  {
+   "n": 8,
+   "q": "Hệ thống kỹ năng học tập được phân thành mấy loại?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 2
+  },
+  {
+   "n": 9,
+   "q": "Kỹ năng tìm kiếm, khai thác các nguồn học tập là gì?",
+   "o": [
+    "Kỹ năng tổng quan tư liệu và khái quát hóa nội dung học tập",
+    "Kỹ năng tra cứu, khai thác và sử dụng dữ liệu điện tử hay dữ liệu số",
+    "Kỹ năng nêu câu hỏi, đặt vấn đề, nêu giả thiết, phán đoán và lập luận",
+    "Kỹ năng chuẩn bị kiểm tra, thi và tiến hành làm bài kiểm tra, bài thi"
+   ],
+   "a": 1
+  },
+  {
+   "n": 10,
+   "q": "Kỹ năng xử lý, tổ chức, đánh giá thông tin và nội dung học tập là?",
+   "o": [
+    "Kỹ năng truy cập và khai thác thông tin, tư liệu, học liệu trên mạng",
+    "Kỹ năng quan sát, điều tra và thu thập sự kiện",
+    "Kỹ năng định hướng trong các tình huống học tập, phát hiện vấn đề, xác định nhiệm vụ và ra quyết định về cách giải quyết vấn đề",
+    "Kỹ năng áp dụng kết quả nhận thức để đánh giá các sự kiện khoa học và thực tiễn đời sống hàng ngày"
+   ],
+   "a": 2
+  },
+  {
+   "n": 11,
+   "q": "Kỹ năng trình bày ngôn ngữ giao tiếp bằng văn bản, lời nói với giáo viên, lớp và trường về những vấn đề học tập là?",
+   "o": [
+    "Kỹ năng phát biểu ý kiến trước nhiều người",
+    "Kỹ năng tổ chức và tham gia các sinh hoạt tập thể phục vụ học tập",
+    "Kỹ năng biểu thị tính thân thiện và ân cần với người khác trong học tập",
+    "Kỹ năng thực hiện tự phê bình và phê bình trong học tập"
+   ],
+   "a": 0
+  },
+  {
+   "n": 12,
+   "q": "Kỹ năng quản lý học tập có mấy nhóm?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 1
+  },
+  {
+   "n": 13,
+   "q": "Giao tiếp là cầu nối và thước đo văn hóa quản lý có vai trò gì?",
+   "o": [
+    "Vai trò của giao tiếp đối với công sở hành chính nhà nước",
+    "Vai trò mức độ thành thục trong thực thi",
+    "Yếu tố địa lý, tự nhiên, và thời tiết",
+    "Tính cách cá nhân, kiểu người trong giao tiếp"
+   ],
+   "a": 0
+  },
+  {
+   "n": 14,
+   "q": "Hoạt động giao tiếp cần đáp ứng mấy nguyên tắc nhất định?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 1
+  },
+  {
+   "n": 15,
+   "q": "Giao tiếp cơ bản trong hành chính có mấy hình thức?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 0
+  },
+  {
+   "n": 16,
+   "q": "Giao tiếp thông qua tiếp xúc trực tiếp bao gồm những hoạt động nào?",
+   "o": [
+    "Hoạt động nghe. Hoạt động nói. Yếu tố phi ngôn từ",
+    "Hoạt động nghe. Hoạt động nói",
+    "Hoạt động nói. Yếu tố phi ngôn từ",
+    "Hoạt động nghe. Yếu tố phi ngôn từ"
+   ],
+   "a": 0
+  },
+  {
+   "n": 17,
+   "q": "Giao tiếp phi ngôn ngữ có vai trò gì?",
+   "o": [
+    "Giúp chúng ta truyền đạt tới đối tượng giao tiếp những thông điệp, ý nghĩ khó diễn đạt bằng lời nói trực tiếp",
+    "Khẳng định bản thân trước tập thể, nâng cao uy tín của mình",
+    "Giúp thoả mãn nhu cầu của đối tượng tham gia vào quá trình quản lý tạo ra mối quan hệ đẹp với người khác",
+    "Giúp giải quyết các công việc trong thực thi công vụ"
+   ],
+   "a": 0
+  },
+  {
+   "n": 18,
+   "q": "Quản lý bản thân có nghĩa là gì?",
+   "o": [
+    "Là bạn chịu trách nhiệm cho tất cả các hành động của mình và cố gắng thực hiện mọi việc tốt nhất có thể",
+    "là người có trách nhiệm và có thái độ lạc quan, bạn sẽ được mọi người tin tưởng và giao phó công việc",
+    "Là bạn sẽ tự làm việc mà không cần ai nhắc nhở. Bạn có thể thể hiện điều này bằng cách tự suy nghĩ và hành động khi cần thiết",
+    "Là người có tổ chức trong cuộc sống cũng như công việc thì điều đó có nghĩa là bạn có thể lên kế hoạch về thời gian và những việc bạn phải làm"
+   ],
+   "a": 0
+  },
+  {
+   "n": 19,
+   "q": "Khi quản lý bản thân cần có những kỹ năng nào?",
+   "o": [
+    "Nâng cao tính chủ động. Phát triển kỹ năng tổ chức",
+    "Phát triển kỹ năng tổ chức. Phát triển tính trách nhiệm",
+    "Nâng cao tính chủ động. Phát triển kỹ năng tổ chức. Phát triển tính trách nhiệm",
+    "Nâng cao tính chủ động. Phát triển tính trách nhiệm"
+   ],
+   "a": 2
+  },
+  {
+   "n": 20,
+   "q": "Kỹ năng quản lý thời gian là gì?",
+   "o": [
+    "Là quá trình lên kế hoạch và xác định thời gian hoàn thành kế hoạch đó một cách hiệu quả và tối ưu nhất",
+    "Là một bản kế hoạch chi tiết, cụ thể cho từng giai đoạn nhỏ với deadline rõ ràng và phân công việc hợp lý",
+    "Là một ví dụ điển hình trong giáo án kỹ năng quản lý thời gian, cùng một khối lượng công việc như nhau với thời gian xác định",
+    "Liệt kê danh sách những công việc phải làm mà việc sắp xếp chúng như thế nào cho hợp lý"
+   ],
+   "a": 0
+  },
+  {
+   "n": 21,
+   "q": "Tầm quan trọng của quản lý thời gian là?",
+   "o": [
+    "Tăng năng suất làm việc. Rèn luyện khả năng quyết định và giảm bớt áp lực",
+    "Tăng năng suất làm việc. Rèn luyện khả năng quyết định và giảm bớt áp lực. Hạn chế thói quen xấu, tạo động lực hành động",
+    "Rèn luyện khả năng quyết định và giảm bớt áp lực. Hạn chế thói quen xấu, tạo động lực hành động",
+    "Tăng năng suất làm việc. Hạn chế thói quen xấu, tạo động lực hành động"
+   ],
+   "a": 1
+  },
+  {
+   "n": 22,
+   "q": "Có mấy phương pháp quản lý thời gian hiệu quả?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "a": 1
+  },
+  {
+   "n": 23,
+   "q": "Để quản lý thời gian hiệu quả cần lưu ý những gì?",
+   "o": [
+    "Chia sẻ công việc; Biết cách sắp xếp, ưu tiên các công việc; Không trì hoãn; Lịch trình nhiệm vụ; Quản lý áp lực công việc",
+    "Chia sẻ công việc; Biết cách sắp xếp, ưu tiên các công việc; Quản lý áp lực công việc; Tự đặt ra những deadline",
+    "Chia sẻ công việc; Biết cách sắp xếp, ưu tiên các công việc; Không trì hoãn; Lịch trình nhiệm vụ; Quản lý áp lực công việc; Tự đặt ra những deadline",
+    "Chia sẻ công việc; Không trì hoãn; Lịch trình nhiệm vụ; Quản lý áp lực công việc; Tự đặt ra những deadline"
+   ],
+   "a": 2
+  },
+  {
+   "n": 24,
+   "q": "Khi làm việc nhóm cần có mấy kỹ năng cơ bản?",
+   "o": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "a": 2
+  },
+  {
+   "n": 25,
+   "q": "Rèn luyện và cải thiện kỹ năng làm việc nhóm cần lưu ý mấy nội dung?",
+   "o": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "a": 2
+  },
+  {
+   "n": 26,
+   "q": "Đâu là sai lầm trong việc tổ chức hoạt động nhóm?",
+   "o": [
+    "Phát hiện xung đột và xử lý từ sớm",
+    "Đưa ra và tiếp nhận lại phản hồi tích cực",
+    "Thể hiện trong buổi phỏng vấn",
+    "Thứ nhất ngồi ỳ, thứ nhì đồng ý"
+   ],
+   "a": 3
+  },
+  {
+   "n": 27,
+   "q": "An toàn lao động là gì?",
+   "o": [
+    "Là giải pháp phòng, chống tác động của các yếu tố nguy hiểm nhằm bảo đảm không xảy ra thương tật, tử vong đối với con người trong quá trình lao động",
+    "Là giải pháp phòng, chống tác động của yếu tố có hại gây bệnh tật, làm suy giảm sức khỏe cho con người trong quá trình lao động",
+    "Là yếu tố gây mất an toàn, làm tổn thương hoặc gây tử vong cho con người trong quá trình lao động",
+    "Là yếu tố gây bệnh tật, làm suy giảm sức khỏe con người trong quá trình lao động"
+   ],
+   "a": 0
+  },
+  {
+   "n": 28,
+   "q": "Người lao động có mấy quyền cơ bản về an toàn, vệ sinh lao động?",
+   "o": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "a": 1
+  },
+  {
+   "n": 29,
+   "q": "Người lao động có mấy nghĩa vụ cơ bản về an toàn, vệ sinh lao động?",
+   "o": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "a": 2
+  },
+  {
+   "n": 30,
+   "q": "Tại nơi làm việc có mấy yếu tố nguy hiểm?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 2
+  },
+  {
+   "n": 31,
+   "q": "Các yếu tố có hại trong lao động bao gồm?",
+   "o": [
+    "Vi khí hậu xấu; tiếng ồn; rung; bức xạ và phóng xạ; bụi; chiếu sáng không hợp lý",
+    "Tếng ồn; rung; bức xạ và phóng xạ; bụi; chiếu sáng không hợp lý",
+    "Vi khí hậu xấu; tiếng ồn; rung; bức xạ và phóng xạ; bụi",
+    "Vi khí hậu xấu; tiếng ồn; bức xạ và phóng xạ; chiếu sáng không hợp lý"
+   ],
+   "a": 0
+  },
+  {
+   "n": 32,
+   "q": "Nguyên nhân gây ra tai nạn lao động, bệnh nghề nghiệp bao gồm?",
+   "o": [
+    "Các nguyên nhân về tổ chức - kỹ thuật; Các nguyên nhân về vệ sinh môi trường công nghiệp; Nguyên nhân bản thân là nguyên nhân liên quan đến bản thân người lao động",
+    "Các nguyên nhân về vệ sinh môi trường công nghiệp; Nguyên nhân bản thân là nguyên nhân liên quan đến bản thân người lao động",
+    "Nguyên nhân kỹ thuật; Các nguyên nhân về vệ sinh môi trường công nghiệp; Nguyên nhân bản thân là nguyên nhân liên quan đến bản thân người lao động",
+    "Nguyên nhân kỹ thuật; Các nguyên nhân về tổ chức - kỹ thuật; Các nguyên nhân về vệ sinh môi trường công nghiệp; Nguyên nhân bản thân là nguyên nhân liên quan đến bản thân người lao động"
+   ],
+   "a": 3
+  },
+  {
+   "n": 33,
+   "q": "Kỹ năng giải quyết vấn đề (Problem Solving Skills) là gì?",
+   "o": [
+    "Là một kỹ năng tổng hợp của quá trình xác định, đánh giá và phân tích các vấn đề hay tình huống phát sinh ngoài ý muốn trong công việc hoặc cuộc sống để đưa ra những giải pháp xử lý tối ưu nhất",
+    "Là một kỹ năng tổng hợp của quá trình xác định, đánh giá và phân tích các vấn đề hay tình huống phát sinh ngoài ý muốn trong công việc hoặc cuộc sống",
+    "Là một kỹ năng tổng hợp của quá trình xác định, đánh giá và phân tích các vấn đề hay tình huống phát sinh ngoài ý muốn trong công việc",
+    "Là một kỹ năng tổng hợp của quá trình xác định, đánh giá và phân tích các vấn đề hay tình huống phát sinh ngoài ý muốn cuộc sống để đưa ra những giải pháp xử lý tối ưu nhất"
+   ],
+   "a": 0
+  },
+  {
+   "n": 34,
+   "q": "Giải quyết vấn đề bao gồm những kỹ năng nào?",
+   "o": [
+    "Kỹ năng giao tiếp và lắng nghe; Kỹ năng nghiên cứu; Kỹ năng phân tích; Kỹ năng ra quyết định; Kỹ năng quản lý rủi ro; Kỹ năng sáng tạo",
+    "Kỹ năng nghiên cứu; Kỹ năng phân tích; Kỹ năng ra quyết định; Kỹ năng quản lý rủi ro; Kỹ năng sáng tạo",
+    "Kỹ năng giao tiếp và lắng nghe; Kỹ năng nghiên cứu; Kỹ năng phân tích; Kỹ năng ra quyết định; Kỹ năng quản lý rủi ro",
+    "Kỹ năng giao tiếp và lắng nghe; Kỹ năng nghiên cứu; Kỹ năng ra quyết định; Kỹ năng quản lý rủi ro; Kỹ năng sáng tạo"
+   ],
+   "a": 0
+  },
+  {
+   "n": 35,
+   "q": "Quy trình giải quyết vấn đề có mấy bước?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 3
+  },
+  {
+   "n": 36,
+   "q": "Sáng tạo bao gồm những cấp độ nào?",
+   "o": [
+    "Sáng tạo biểu đạt; Sáng chế; Phát minh; Sáng tạo ở mức cải biến; Sáng tạo có thể tạo ra các lĩnh vực, ngành nghề mới",
+    "Sáng tạo biểu đạt; Sáng chế; Phát minh; Sáng tạo ở mức cải biến",
+    "Sáng chế; Phát minh; Sáng tạo ở mức cải biến; Sáng tạo có thể tạo ra các lĩnh vực, ngành nghề mới",
+    "Sáng tạo ở mức cải biến; Sáng tạo có thể tạo ra các lĩnh vực, ngành nghề mới"
+   ],
+   "a": 0,
+   "note": "Câu 36 file gốc không gạch đáp án, đây là đáp án suy ra. Hỏi lại thầy cô."
+  },
+  {
+   "n": 37,
+   "q": "Rèn luyện tư duy sáng tạo cần những phương pháp nào?",
+   "o": [
+    "Hãy bắt tay vào hành động; Cân bằng giữa thực tế và lý tưởng; Hãy thoải mái và cởi mở; Đừng lo lắng quá nhiều về những vướng mắc",
+    "Hãy bắt tay vào hành động; Cân bằng giữa thực tế và lý tưởng; Hãy thoải mái và cởi mở; Đừng lo lắng quá nhiều về những vướng mắc; Phá bỏ những nguyên tắc và giới hạn; Dám dấn thân và không phụ thuộc",
+    "Hãy bắt tay vào hành động; Cân bằng giữa thực tế và lý tưởng; Hãy thoải mái và cởi mở; Đừng lo lắng quá nhiều về những vướng mắc; Phá bỏ những nguyên tắc và giới hạn",
+    "Hãy bắt tay vào hành động; Hãy thoải mái và cởi mở; Đừng lo lắng quá nhiều về những vướng mắc; Phá bỏ những nguyên tắc và giới hạn; Dám dấn thân và không phụ thuộc"
+   ],
+   "a": 1
+  },
+  {
+   "n": 38,
+   "q": "Quy trình sáng tạo để khai phá ý tưởng mới có mấy bước?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 2
+  },
+  {
+   "n": 39,
+   "q": "Lập một bản kế hoạch hoàn chỉnh cần thực hiện mấy bước?",
+   "o": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "a": 3
+  },
+  {
+   "n": 40,
+   "q": "Trong quá trình lập kế hoạch bước nào là quan trọng nhất?",
+   "o": [
+    "Linh hoạt trong việc thực hiện kế hoạch",
+    "Xác định mục tiêu",
+    "Ưu tiên sắp xếp thứ tự công việc",
+    "Tập trung thực hiện kế hoạch"
+   ],
+   "a": 1
+  },
+  {
+   "n": 41,
+   "q": "Kỹ năng quản lý công việc là gì?",
+   "o": [
+    "Là các kỹ năng cá nhân dùng để sắp xếp, tổ chức và thực hiện những công việc cần làm một cách hiệu quả và tiết kiệm được thời gian nhất",
+    "Là kỹ năng mà bất kỳ nhân viên nào cũng cần thiết để trang bị tạo ra hiệu suất công việc tốt nhất",
+    "Là một hoạt động nhằm sắp xếp cụ thể những công việc xảy ra trong hiện tại và tương lai",
+    "là việc bạn tạo ra công việc, sắp xếp nó, bắt đầu theo dõi nó, xử lý cho đến khi hoàn thành một cách có kế hoạch"
+   ],
+   "a": 0
+  },
+  {
+   "n": 42,
+   "q": "Lợi ích của kỹ năng quản lý công việc hợp lý là?",
+   "o": [
+    "Hiểu rõ công việc hơn, làm việc hiệu quả hơn",
+    "Hiểu rõ công việc hơn, làm việc hiệu quả hơn, tiết kiệm chi phí",
+    "Làm việc hiệu quả hơn, tiết kiệm chi phí",
+    "Tiết kiệm chi phí, hiểu rõ công việc hơn"
+   ],
+   "a": 1
+  },
+  {
+   "n": 43,
+   "q": "Quản lý công việc cần ghi nhớ những kỹ năng nào?",
+   "o": [
+    "Kỹ năng lên kế hoạch cụ thể cho tất cả công việc; Kỹ năng giới hạn thời gian cho công việc; Kỹ năng nhắc nhở công việc hiệu quả; Kỹ năng phân chia công việc khi làm việc nhóm; Kỹ năng đánh giá công việc theo từng giai đoạn; Hãy nghỉ ngơi và thư giãn hợp lý",
+    "Kỹ năng giới hạn thời gian cho công việc; Kỹ năng nhắc nhở công việc hiệu quả; Kỹ năng phân chia công việc khi làm việc nhóm; Kỹ năng đánh giá công việc theo từng giai đoạn; Hãy nghỉ ngơi và thư giãn hợp lý",
+    "Kỹ năng nhắc nhở công việc hiệu quả; Kỹ năng phân chia công việc khi làm việc nhóm; Kỹ năng đánh giá công việc theo từng giai đoạn; Hãy nghỉ ngơi và thư giãn hợp lý",
+    "Kỹ năng lên kế hoạch cụ thể cho tất cả công việc; Kỹ năng phân chia công việc khi làm việc nhóm; Kỹ năng đánh giá công việc theo từng giai đoạn; Hãy nghỉ ngơi và thư giãn hợp lý"
+   ],
+   "a": 0
+  },
+  {
+   "n": 44,
+   "q": "Lý do mà bạn cần quản lý tài chính cá nhân là?",
+   "o": [
+    "Giúp bạn đã trưởng thành hơn",
+    "Lập kế hoạch tiết kiệm, kế hoạch nghỉ hưu một cách hợp lý",
+    "Bạn chỉ có thể tự do tài chính khi bạn biết cách quản lý chi tiêu của mình",
+    "Có quyền điều hành và quyết định mọi công việc"
+   ],
+   "a": 2
+  },
+  {
+   "n": 45,
+   "q": "Sử dụng công thức gì để quản lý tài chính?",
+   "o": [
+    "6 cái lọ",
+    "6 cái cốc",
+    "6 cái chai",
+    "6 cái bình"
+   ],
+   "a": 0
+  },
+  {
+   "n": 46,
+   "q": "Kỹ năng ra quyết định là?",
+   "o": [
+    "Là đưa ra nhằm đảm bảo đạt được một kết quả nào đó theo mong muốn của bản thân. Và khi điều này diễn ra, ta gọi đó là một “quyết định đúng”",
+    "Là chất lượng và kết quả của quyết định của bạn có khả năng ảnh hưởng tích cực hoặc tiêu cực đến nhân viên và tổ chức của bạn",
+    "Là quyết định nếu thực hiện đúng thời điểm sẽ tạo nên thành công cho một công ty, đồng thời có thể duy trì vị thế cạnh tranh trên thị trường",
+    "Là khả năng đưa ra một hoặc nhiều quyết định sau quá trình tìm hiểu, phân tích, tham khảo các dữ liệu và điều kiện sẵn có, sau đó tiến hành so sánh các khả năng và đưa ra ra kết luận cuối cùng nhằm đạt kết quả như mong đợi"
+   ],
+   "a": 3
+  },
+  {
+   "n": 47,
+   "q": "Khi ra quyết định cần đáp ứng mấy yêu cầu?",
+   "o": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "a": 1
+  },
+  {
+   "n": 48,
+   "q": "Ra quyết định có những nguyên tắc cơ bản?",
+   "o": [
+    "Nguyên tắc về định nghĩa; Nguyên tắc về sự đồng nhất",
+    "Nguyên tắc về định nghĩa; Nguyên tắc về sự đồng nhất; Nguyên tắc về sự xác minh đầy đủ",
+    "Nguyên tắc về sự đồng nhất; Nguyên tắc về sự xác minh đầy đủ",
+    "Nguyên tắc về sự xác minh đầy đủ; Nguyên tắc về định nghĩa"
+   ],
+   "a": 1
+  },
+  {
+   "n": 49,
+   "q": "Quy trình ra quyết định có mấy bước?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 2
+  },
+  {
+   "n": 50,
+   "q": "Stress là gì?",
+   "o": [
+    "Là xãy ra khi cơ thể làm việc quá mức",
+    "Là bất kỳ sự trở ngại nào làm ảnh hưởng đến tình trạng thể chất và tinh thần lành mạnh của con người",
+    "Là rất nguy hại đối với cá nhân, gia đình và xã hội và các cơ quan tổ chức",
+    "Là biểu lộ cảm xúc quá mức cần thiết hoặc quá kích động trước những tình huống có tính chất đối kháng"
+   ],
+   "a": 1
+  },
+  {
+   "n": 51,
+   "q": "Có mấy nguyên nhân gây ra stress?",
+   "o": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "a": 3
+  },
+  {
+   "n": 52,
+   "q": "Kinh doanh là gì?",
+   "o": [
+    "Là hoạt động mua bán, trao đổi hàng hóa và dịch vụ nhằm mục đích tạo ra lợi nhuận",
+    "Là một phác thảo ngắn gọn về một hoạt động kinh doanh mới, nhằm tạo ra sự đổi mới",
+    "Là quá trình bắt đầu một doanh nghiệp mới hoặc một dự án kinh doanh mới",
+    "Là hành động bắt đầu một nghề nghiệp, mà hình thức thường thấy nhất đó là thành lập một doanh nghiệp để kinh doanh trong một lĩnh vực nào đó"
+   ],
+   "a": 0
+  },
+  {
+   "n": 53,
+   "q": "Khởi nghiệp là gì?",
+   "o": [
+    "Là hoạt động mua bán, trao đổi hàng hóa và dịch vụ nhằm mục đích tạo ra lợi nhuận",
+    "Là hành động bắt đầu một nghề nghiệp, mà hình thức thường thấy nhất đó là thành lập một doanh nghiệp để kinh doanh trong một lĩnh vực nào đó",
+    "Là một phác thảo ngắn gọn về một hoạt động kinh doanh mới, nhằm tạo ra sự đổi mới",
+    "Là quá trình bắt đầu một doanh nghiệp mới hoặc một dự án kinh doanh mới"
+   ],
+   "a": 1
+  },
+  {
+   "n": 54,
+   "q": "Khởi sự kinh doanh là gì?",
+   "o": [
+    "Là hành động bắt đầu một nghề nghiệp, mà hình thức thường thấy nhất đó là thành lập một doanh nghiệp để kinh doanh trong một lĩnh vực nào đó",
+    "Là một phác thảo ngắn gọn về một hoạt động kinh doanh mới, nhằm tạo ra sự đổi mới",
+    "Là hoạt động mua bán, trao đổi hàng hóa và dịch vụ nhằm mục đích tạo ra lợi nhuận",
+    "Là quá trình bắt đầu một doanh nghiệp mới hoặc một dự án kinh doanh mới"
+   ],
+   "a": 3
+  },
+  {
+   "n": 55,
+   "q": "Xây dựng ý tưởng có mấy bước?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 1
+  },
+  {
+   "n": 56,
+   "q": "Đổi mới sáng tạo là gì?",
+   "o": [
+    "Là thực hiện một sản phẩm mới hay một sự cải tiến đáng kể, một quy trình, phương pháp marketing mới, hay một phương pháp tổ chức mới trong thực tiễn kinh doanh, tổ chức nơi làm việc, hay các mối quan hệ đối ngoại",
+    "Là tổ chức có chức năng hỗ trợ cá nhân, nhóm cá nhân, doanh nghiệp khởi nghiệp thường với mục đích tìm kiếm nguồn vốn cho khởi nghiệp, hoặc kết nối kinh doanh",
+    "Là những quỹ đầu tư mong muốn đầu tư vào những doanh nghiệp khởi nghiệp",
+    "Là kỹ năng nhìn nhận vấn đề tưởng tượng và từ những quan điểm mới, để đến với các giải pháp và ý tưởng mà có thể không được xem xét trước đó"
+   ],
+   "a": 0
+  },
+  {
+   "n": 57,
+   "q": "Sáng tạo có mấy phương pháp?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 3
+  },
+  {
+   "n": 58,
+   "q": "Khởi nghiệp có mấy nguyên tắc cơ bản?",
+   "o": [
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "a": 2
+  },
+  {
+   "n": 59,
+   "q": "Khung mô hình kinh doanh có mấy trụ cột?",
+   "o": [
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "a": 1
+  },
+  {
+   "n": 60,
+   "q": "Kỹ năng quản trị cơ bản bao gồm những kỹ năng nào?",
+   "o": [
+    "Quản tri, lập kế hoạch, tổ chức, lãnh đạo, quyết định, giao tiếp, kiểm tra - đánh giá, giải quyết vấn đề, quản lý thời gian",
+    "Lập kế hoạch, tổ chức, lãnh đạo, quyết định, giao tiếp, kiểm tra - đánh giá, giải quyết vấn đề, quản lý thời gian",
+    "Tổ chức, lãnh đạo, quyết định, giao tiếp, kiểm tra - đánh giá, giải quyết vấn đề, quản lý thời gian",
+    "Quản tri, lập kế hoạch, tổ chức, lãnh đạo, quyết định, giao tiếp, kiểm tra - đánh giá"
+   ],
+   "a": 0
+  }
+ ],
+ "tips": [
+  [
+   "Câu liệt kê: chọn đáp án đầy đủ nhất",
+   "Câu 2, 7, 16, 19, 21, 23, 31, 32, 34, 37, 43, 48, 60 đều đúng ở đáp án dài nhất. Chỉ áp dụng cho đề này."
+  ],
+  [
+   "Cặp dễ lộn (câu 52–54)",
+   "Kinh doanh = mua bán để có lợi nhuận. Khởi nghiệp = bắt đầu một NGHỀ NGHIỆP. Khởi sự kinh doanh = QUÁ TRÌNH bắt đầu doanh nghiệp / dự án mới."
+  ],
+  [
+   "An toàn lao động",
+   "Quyền 6, nghĩa vụ 3, yếu tố nguy hiểm 5. “An toàn” chống thương tật, tử vong; “vệ sinh” chống bệnh tật."
+  ]
+ ]
+}
