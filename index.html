@@ -31,6 +31,7 @@ button.no{background:var(--red);border-color:var(--red);color:#fff}
 .bar{height:10px;background:var(--line);margin:18px 0;transform:skewX(-30deg)}.bar i{display:block;height:100%;background:var(--yel)}
 table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}td:last-child{text-align:right;font-weight:700;color:var(--yel);white-space:nowrap}
 .card{background:var(--card);border-left:6px solid var(--red);padding:10px 14px;margin:12px 0}.sq{color:var(--mut);font-size:14px}.sa{color:var(--ok);font-weight:700;font-size:17px}
+.tag{width:fit-content;font-size:13px;font-weight:700;color:var(--yel);border:1px solid var(--yel);padding:1px 8px}
 </style>
 <main id="app"></main>
 <script>
@@ -65,15 +66,18 @@ function run(list,loop){
     if(ok||!loop)done++;else queue.splice(Math.min(3,queue.length),0,q);save();
     const nx=el('button','C\u00e2u ti\u1ebfp','main',next);
     fb.append(el('p',ok?'\u0110\u00fang.':'Sai. \u0110\u1ecdc to \u0111\u00e1p \u00e1n xanh m\u1ed9t l\u1ea7n r\u1ed3i qua c\u00e2u kh\u00e1c.'));
+    if(isLong(q))fb.append(tag());
     if(q.note)fb.append(el('p',q.note,'m'));fb.append(nx);nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest'})});
    return[x,o.k]});
   btns.forEach(([x])=>s.append(x));
   $.replaceChildren(el('button','\u2190 Tho\u00e1t','back',home),b,el('p',`C\u00e2u ${q.n} \u00b7 c\u00f2n ${queue.length+1} l\u01b0\u1ee3t`,'m'),el('h2',q.q),s,fb);scrollTo(0,0)
  };next()
 }
+const isLong=q=>!q.o.every(o=>/^\d+$/.test(o))&&q.o.every((o,k)=>k==q.a||o.length<q.o[q.a].length);
+const tag=()=>el('p','\ud83d\udccf\u0020\u0110\u00e1\u0070\u0020\u00e1\u006e\u0020\u0064\u00e0\u0069\u0020\u006e\u0068\u1ea5\u0074','tag');
 function skim(){
  $.replaceChildren(el('button','\u2190 V\u1ec1','back',home),el('h1','\u0110\u1ecdc l\u01b0\u1edbt'));
- Q.forEach(q=>{const c=el('div',null,'card');c.append(el('p',`C\u00e2u ${q.n}. ${q.q}`,'sq'),el('p',q.o[q.a],'sa'));if(q.note)c.append(el('p',q.note,'m'));$.append(c)});
+ Q.forEach(q=>{const c=el('div',null,'card');c.append(el('p',`C\u00e2u ${q.n}. ${q.q}`,'sq'),el('p',q.o[q.a],'sa'));if(isLong(q))c.append(tag());if(q.note)c.append(el('p',q.note,'m'));$.append(c)});
  $.append(el('button','\u2190 V\u1ec1','back',home));scrollTo(0,0)
 }
 function tips(){
