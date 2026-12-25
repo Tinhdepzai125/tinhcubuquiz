@@ -2,7 +2,7 @@
 <html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Trแบกm quiz</title>
+<title>Tr&#7841;m quiz</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#0d0d10;--card:#18181d;--fg:#f6f3ea;--mut:#aaa7b4;--line:#3a3944;--red:#f0233c;--yel:#ffe14a;--ok:#2fe38a;color-scheme:dark}
@@ -42,48 +42,48 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 function el(t,txt,cls,on){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(on)e.onclick=on;return e}
 const add=(p,...c)=>(p.append(...c),p);
 function home(){
- $.replaceChildren(el('button','โ Trแบกm quiz','back',hub),el('h1',TITLE),el('p',`ฤรฃ tแปซng trแบฃ lแปi ฤ‘รบng ${D.size}/${Q.length} ยท ฤ‘ang yแบฟu ${W.size} cรขu`,'m'));
- $.append(el('h2','1. Hแปc theo chแบทng 10 cรขu'),el('p','Sai cรขu nร o thรฌ cรขu ฤ‘รณ quay lแบกi, ฤ‘รบng hแบฟt mแปi qua chแบทng.','m'));
+ $.replaceChildren(el('button','\u2190 Tr\u1ea1m quiz','back',hub),el('h1',TITLE),el('p',`\u0110\u00e3 t\u1eebng tr\u1ea3 l\u1eddi \u0111\u00fang ${D.size}/${Q.length} \u00b7 \u0111ang y\u1ebfu ${W.size} c\u00e2u`,'m'));
+ $.append(el('h2','1. H\u1ecdc theo ch\u1eb7ng 10 c\u00e2u'),el('p','Sai c\u00e2u n\u00e0o th\u00ec c\u00e2u \u0111\u00f3 quay l\u1ea1i, \u0111\u00fang h\u1ebft m\u1edbi qua ch\u1eb7ng.','m'));
  const g=el('div',null,'g');
- for(let i=0;i<Q.length;i+=10){const part=Q.slice(i,i+10),n=part.filter(q=>D.has(q.n)&&!W.has(q.n)).length;g.append(el('button',`Cรขu ${i+1}โ€“${i+part.length} (${n}/${part.length})`,n==part.length?'ok':'',()=>run(part,true)))}
- $.append(g,el('h2','2. Kiแปm tra lแบกi'));
+ for(let i=0;i<Q.length;i+=10){const part=Q.slice(i,i+10),n=part.filter(q=>D.has(q.n)&&!W.has(q.n)).length;g.append(el('button',`C\u00e2u ${i+1}\u2013${i+part.length} (${n}/${part.length})`,n==part.length?'ok':'',()=>run(part,true)))}
+ $.append(g,el('h2','2. Ki\u1ec3m tra l\u1ea1i'));
  const s=el('div',null,'s');
- s.append(el('button',`Thi thแปญ ${Q.length} cรขu, trแปn thแปฉ tแปฑ`,'main',()=>run(mix(Q),false)));
- const w=el('button',`Cร y cรขu yแบฟu (${W.size})`,'',()=>run(mix(Q.filter(q=>W.has(q.n))),true));w.disabled=!W.size;
- add(s,el('button','ฤแปc lฦฐแปt ฤ‘รกp รกn','main',skim),w,el('button','Bแบฃng mแบนo nhแป“i','',tips));$.append(s);
+ s.append(el('button',`Thi th\u1eed ${Q.length} c\u00e2u, tr\u1ed9n th\u1ee9 t\u1ef1`,'main',()=>run(mix(Q),false)));
+ const w=el('button',`C\u00e0y c\u00e2u y\u1ebfu (${W.size})`,'',()=>run(mix(Q.filter(q=>W.has(q.n))),true));w.disabled=!W.size;
+ add(s,el('button','\u0110\u1ecdc l\u01b0\u1edbt \u0111\u00e1p \u00e1n','main',skim),w,el('button','B\u1ea3ng m\u1eb9o nh\u1ed3i','',tips));$.append(s);
  scrollTo(0,0)
 }
 function run(list,loop){
  let queue=[...list],done=0,first=0,total=list.length,seen=new Set();
  const next=()=>{
-  if(!queue.length){$.replaceChildren(el('h1','Xong'),el('p',`ฤรบng ngay lแบงn ฤ‘แบงu: ${first}/${total}`),el('p',first==total?'Thuแปc sแบกch. Ngแปง mแปt giแบฅc rแป“i lร m lแบกi cho chแบฏc.':'Cรขu sai ฤ‘รฃ vร o mแปฅc โ€Cร y cรขu yแบฟuโ€.','m'),add(el('div',null,'s'),el('button','Vแป trang chรญnh','main',home)));return}
+  if(!queue.length){$.replaceChildren(el('h1','Xong'),el('p',`\u0110\u00fang ngay l\u1ea7n \u0111\u1ea7u: ${first}/${total}`),el('p',first==total?'Thu\u1ed9c s\u1ea1ch. Ng\u1ee7 m\u1ed9t gi\u1ea5c r\u1ed3i l\u00e0m l\u1ea1i cho ch\u1eafc.':'C\u00e2u sai \u0111\u00e3 v\u00e0o m\u1ee5c \u201cC\u00e0y c\u00e2u y\u1ebfu\u201d.','m'),add(el('div',null,'s'),el('button','V\u1ec1 trang ch\u00ednh','main',home)));return}
   const q=queue.shift(),b=el('div',null,'bar'),i=el('i');i.style.width=done/total*100+'%';b.append(i);
   const s=el('div',null,'s'),fb=el('div',null,'s');fb.setAttribute('aria-live','polite');
   const btns=mix(q.o.map((t,k)=>({t,k}))).map(o=>{const x=el('button',o.t,'',()=>{
     const ok=o.k==q.a;btns.forEach(([y,k])=>{y.disabled=true;if(k==q.a)y.className='ok'});if(!ok)x.className='no';
     if(!seen.has(q.n)){seen.add(q.n);if(ok){first++;D.add(q.n);W.delete(q.n)}else W.add(q.n)}
     if(ok||!loop)done++;else queue.splice(Math.min(3,queue.length),0,q);save();
-    const nx=el('button','Cรขu tiแบฟp','main',next);
-    fb.append(el('p',ok?'ฤรบng.':'Sai. ฤแปc to ฤ‘รกp รกn xanh mแปt lแบงn rแป“i qua cรขu khรกc.'));
+    const nx=el('button','C\u00e2u ti\u1ebfp','main',next);
+    fb.append(el('p',ok?'\u0110\u00fang.':'Sai. \u0110\u1ecdc to \u0111\u00e1p \u00e1n xanh m\u1ed9t l\u1ea7n r\u1ed3i qua c\u00e2u kh\u00e1c.'));
     if(q.note)fb.append(el('p',q.note,'m'));fb.append(nx);nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest'})});
    return[x,o.k]});
   btns.forEach(([x])=>s.append(x));
-  $.replaceChildren(el('button','โ Thoรกt','back',home),b,el('p',`Cรขu ${q.n} ยท cรฒn ${queue.length+1} lฦฐแปฃt`,'m'),el('h2',q.q),s,fb);scrollTo(0,0)
+  $.replaceChildren(el('button','\u2190 Tho\u00e1t','back',home),b,el('p',`C\u00e2u ${q.n} \u00b7 c\u00f2n ${queue.length+1} l\u01b0\u1ee3t`,'m'),el('h2',q.q),s,fb);scrollTo(0,0)
  };next()
 }
 function skim(){
- $.replaceChildren(el('button','โ Vแป','back',home),el('h1','ฤแปc lฦฐแปt'));
- Q.forEach(q=>{const c=el('div',null,'card');c.append(el('p',`Cรขu ${q.n}. ${q.q}`,'sq'),el('p',q.o[q.a],'sa'));if(q.note)c.append(el('p',q.note,'m'));$.append(c)});
- $.append(el('button','โ Vแป','back',home));scrollTo(0,0)
+ $.replaceChildren(el('button','\u2190 V\u1ec1','back',home),el('h1','\u0110\u1ecdc l\u01b0\u1edbt'));
+ Q.forEach(q=>{const c=el('div',null,'card');c.append(el('p',`C\u00e2u ${q.n}. ${q.q}`,'sq'),el('p',q.o[q.a],'sa'));if(q.note)c.append(el('p',q.note,'m'));$.append(c)});
+ $.append(el('button','\u2190 V\u1ec1','back',home));scrollTo(0,0)
 }
 function tips(){
  const t=el('table');
  const nums={};Q.filter(q=>q.o.every(o=>/^\d+$/.test(o))).forEach(q=>(nums[q.o[q.a]]??=[]).push(q));
  Object.keys(nums).sort((a,b)=>a-b).forEach(k=>nums[k].forEach(q=>{const r=t.insertRow();r.insertCell().textContent=`${q.n}. ${q.q}`;r.insertCell().textContent=k}));
- $.replaceChildren(el('button','โ Vแป','back',home),el('h1','Mแบนo nhแป“i'));
+ $.replaceChildren(el('button','\u2190 V\u1ec1','back',home),el('h1','M\u1eb9o nh\u1ed3i'));
  T.forEach(([h,p])=>$.append(el('h2',h),el('p',p)));
- if(t.rows.length)$.append(el('h2','Cรขu trแบฃ lแปi bแบฑng con sแป‘ (xแบฟp theo ฤ‘รกp รกn)'),t);
- $.append(el('h2','Lแปch nhแป“i'),el('p','Lร m hแบฟt cรกc chแบทng โ’ cร y cรขu yแบฟu โ’ thi thแปญ. Trฦฐแปc khi ngแปง lร m lแบกi cรขu yแบฟu, sรกng dแบญy thi thแปญ lแบงn nแปฏa.'));
+ if(t.rows.length)$.append(el('h2','C\u00e2u tr\u1ea3 l\u1eddi b\u1eb1ng con s\u1ed1 (x\u1ebfp theo \u0111\u00e1p \u00e1n)'),t);
+ $.append(el('h2','L\u1ecbch nh\u1ed3i'),el('p','L\u00e0m h\u1ebft c\u00e1c ch\u1eb7ng \u2192 c\u00e0y c\u00e2u y\u1ebfu \u2192 thi th\u1eed. Tr\u01b0\u1edbc khi ng\u1ee7 l\u00e0m l\u1ea1i c\u00e2u y\u1ebfu, s\u00e1ng d\u1eady thi th\u1eed l\u1ea7n n\u1eefa.'));
  scrollTo(0,0)
 }
 async function list(){
@@ -91,11 +91,11 @@ async function list(){
   const user=location.hostname.split('.')[0],dir=location.pathname.replace(/[^/]*$/,'').split('/').filter(Boolean);
   const repo=dir.length?dir.shift():location.hostname;
   const r=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${[...dir,'quiz'].join('/')}`);
-  if(!r.ok)throw Error('GitHub trแบฃ lแป—i '+r.status);
+  if(!r.ok)throw Error('GitHub tr\u1ea3 l\u1ed7i '+r.status);
   return (await r.json()).map(f=>f.name)
  }
  const r=await fetch('quiz/',{cache:'no-store'});
- if(!r.ok)throw Error('Khรดng ฤ‘แปc ฤ‘ฦฐแปฃc folder quiz ('+r.status+')');
+ if(!r.ok)throw Error('Kh\u00f4ng \u0111\u1ecdc \u0111\u01b0\u1ee3c folder quiz ('+r.status+')');
  const doc=new DOMParser().parseFromString(await r.text(),'text/html');
  return [...doc.querySelectorAll('a[href]')].map(a=>decodeURIComponent(a.getAttribute('href')))
 }
@@ -106,10 +106,10 @@ function open_(name,data){
 }
 async function hub(){
  const box=el('div',null,'s quizzes');
- $.replaceChildren(el('h1','Trแบกm quiz'),el('p','Bแป file vร o folder quiz rแป“i tแบฃi lแบกi trang.','m'),box);
+ $.replaceChildren(el('h1','Tr\u1ea1m quiz'),el('p','B\u1ecf file v\u00e0o folder quiz r\u1ed3i t\u1ea3i l\u1ea1i trang.','m'),box);
  try{
   const names=(await list()).filter(n=>/^[^/?#]+\.(json|html)$/i.test(n)).sort();
-  if(!names.length)box.append(el('p','Folder quiz ฤ‘ang trแป‘ng.'));
+  if(!names.length)box.append(el('p','Folder quiz \u0111ang tr\u1ed1ng.'));
   for(const name of names){
    const url='quiz/'+encodeURIComponent(name);
    if(/html$/i.test(name)){box.append(el('button',name.replace(/\.html$/i,''),'',()=>location.href=url));continue}
@@ -117,10 +117,10 @@ async function hub(){
    try{
     const data=await(await fetch(url,{cache:'no-store'})).json();
     if(!data.questions.every(q=>q.o[q.a]!==undefined))throw 0;
-    btn.textContent=`${data.title||name} ยท ${data.questions.length} cรขu`;btn.onclick=()=>open_(name,data)
-   }catch(e){btn.textContent=name+' ยท file lแป—i';btn.disabled=true}
+    btn.textContent=`${data.title||name} \u00b7 ${data.questions.length} c\u00e2u`;btn.onclick=()=>open_(name,data)
+   }catch(e){btn.textContent=name+' \u00b7 file l\u1ed7i';btn.disabled=true}
   }
- }catch(e){box.append(el('p',e.message+'. Mแป trang qua server (xem HUONG-DAN.txt), ฤ‘แปซng bแบฅm mแป file trแปฑc tiแบฟp.'))}
+ }catch(e){box.append(el('p',e.message+'. M\u1edf trang qua server (xem HUONG-DAN.txt), \u0111\u1eebng b\u1ea5m m\u1edf file tr\u1ef1c ti\u1ebfp.'))}
 }
 hub();
 </script>
