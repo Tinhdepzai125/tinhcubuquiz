@@ -19,6 +19,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:#151b1d;font-weigh
 #sel{position:absolute;left:4px;right:4px;bottom:4px;display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px}
 #sel button{padding:9px 8px;font-size:13px;flex:1;min-width:72px}
 #book summary{font-weight:700;padding:8px 0;cursor:pointer}
+#end[hidden]{display:none!important}
 .sheet{position:absolute;inset:0;z-index:2;background:var(--panel);overflow:auto;padding:12px;font-size:13px}
 #menu{position:absolute;inset:0;background:var(--panel);overflow:auto;padding:12px;font-size:13px}
 #menu li{margin-bottom:6px}
@@ -38,6 +39,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:#151b1d;font-weigh
 <details><summary>1 pha: sơ đồ đấu đề</summary><svg viewBox="0 0 300 92" style="width:100%;max-width:330px;fill:none;stroke:currentColor;stroke-width:2;font-size:12px"><path d="M20 20H280M20 78H280M80 20V30q18 5 0 10q18 5 0 10q18 5 0 10V78M180 20V24M170 24H190M170 31H190M180 31V40L194 52M180 54V58q18 4 0 8q18 4 0 8V78"/><text x="4" y="16" fill="currentColor" stroke="none">L</text><text x="4" y="90" fill="currentColor" stroke="none">N</text><text x="90" y="50" fill="currentColor" stroke="none">chạy</text><text x="194" y="30" fill="currentColor" stroke="none">tụ đề</text><text x="198" y="50" fill="currentColor" stroke="none">ly tâm</text><text x="194" y="72" fill="currentColor" stroke="none">đề</text></svg><p><b>3 đầu:</b> C vào N, R vào L, S qua tụ đề hoặc tụ ngậm vào L.<br><b>4 đầu:</b> cuộn chạy vào L–N, cuộn đề qua tụ đề hoặc tụ ngậm vào L–N. Đảo 2 đầu đề là đảo chiều.<br><b>6 đầu:</b> như 4 đầu, thêm ly tâm nối tiếp cuộn đề.</p></details>
 <details><summary>Xác định cực tính bằng pin 9V</summary><p>Pin chạm cuộn 1, VOM DC mA ở cuộn 2. Lúc vừa chạm kim quay thuận thì đầu ở que đen cùng tên với đầu nối pin (+).</p></details></div>
   <div id="sel" hidden></div>
+  <div id="end" class="sheet" hidden style="text-align:center;align-content:center;display:grid"><div style="font-size:64px" id="endi"></div><h2 id="endt"></h2><p id="endd"></p><small id="endc"></small><button id="endx">Chơi tiếp</button></div>
   <div id="menu" hidden>
    <div class="row"><button id="close">✕ Đóng</button><button id="ans">Xem đáp án</button></div>
    <div class="row" style="margin-top:5px"><button id="untie">Trả dây về chỗ cũ</button><button id="fix">Thay đồ hỏng</button></div>
@@ -400,6 +402,29 @@ function tick(){
 coils=makeCoils();
 say('Chạm motor để đổi loại 1 pha / 3 pha. Kéo 2 đầu chạm nhau để nối. Chạm núm VOM để đổi thang, chạm CB để đóng điện.');
 draw();setInterval(tick,50);requestAnimationFrame(frame);
+
+/* ===== ending ẩn ===== */
+const ENDS={
+ pin:['🚀','Pin thăng thiên','Mày cắm pin 9V vào điện lưới. Pin đã đi du học không gian và không hẹn ngày về.'],
+ cb:['🕯️','Cúp điện cả xóm','CB nhảy. Hàng xóm đang xem phim tới đoạn hay thì tối thui. Họ biết nhà mày ở đâu.'],
+ vom:['⚰️','Đồng hồ hiến tế','Đo Ω lúc có điện. Cây kim đã quay lần cuối trong đời.'],
+ burn:['🍳','Đầu bếp cuộn dây','Mùi khét đạt chuẩn năm sao. Tiệm quấn mô tơ cảm ơn quý khách.'],
+ cap:['🎆','Pháo Tết sớm','Tụ đề nổ. Giao thừa còn mấy ngày nữa mà mày nôn quá.'],
+ hot:['🔥','Lò sưởi 9V','Chập hai cực pin. Ấm tay được đúng ba phút.'],
+ knot:['⚓','Thủy thủ Cai Lậy','Thắt đủ 5 nút trên một sợi dây. Motor chưa chạy nhưng ghe thì neo được rồi.'],
+ pro:['🏆','Thợ điện chân chính','Motor chạy êm 10 giây, không khói, không nổ. Ending hiếm nhất game.']};
+let found=new Set();try{found=new Set(JSON.parse(localStorage.getItem('ends')||'[]'))}catch(e){}
+let was={},good=0;
+setInterval(()=>{
+ const touches=(a,list)=>{const g=gOf(a);return!!g&&list.some(x=>g.has(x))};
+ good=sim&&Math.abs(n)>.9&&!burnt&&!csDead&&Math.max(...heat)<1?good+.2:0;
+ const now={pin:['bp','bm'].some(b=>(plug&&touches(b,['p1','p2']))||(cb&&touches(b,['A','B','C']))),
+  cb:warn.includes('Ngắn mạch'),vom:vomDead,burn:burnt,cap:csDead,hot:touches('bp',['bm']),
+  knot:Object.values(P).some(p=>p.knots>=5),pro:good>=10};
+ for(const k in now){if(now[k]&&!was[k]&&$('end').hidden){was[k]=true;found.add(k);try{localStorage.setItem('ends',JSON.stringify([...found]))}catch(e){}
+   const[i,t,d]=ENDS[k];$('endi').textContent=i;$('endt').textContent=t;$('endd').textContent=d+(k==='pro'||k==='knot'?'':' (Ngoài đời đừng thử.)');$('endc').textContent='Đã mở '+found.size+'/'+Object.keys(ENDS).length+' ending';if(k==='pin'){plug=cb=false;goHome('bp');goHome('bm');touch();draw()}closePanel();$('end').hidden=false}
+  else if(!now[k])was[k]=false}},200);
+$('endx').onclick=()=>{$('end').hidden=true;if(vomDead||burnt||csDead){plug=cb=false;$('fix').onclick()}said='';};
 </script>
 
 </body></html>
