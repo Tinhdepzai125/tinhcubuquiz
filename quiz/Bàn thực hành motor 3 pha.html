@@ -1,0 +1,405 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bàn thực hành motor 3 pha</title>
+<meta name="claude:search" content="Mô phỏng 3D tìm đầu dây động cơ 3 pha 6 đầu bằng VOM kim và pin 9V, rồi đấu chạy điện 1 pha với tụ đề, tụ ngậm, ly tâm. Xoay, zoom, kéo hai đầu dây chạm nhau để nối, thắt nút làm dấu, vặn núm VOM, đóng CB, đo ampe kìm, giống CRUMB. 3D three phase motor winding polarity simulator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: 3D chiếm giữa màn hình, đồng hồ trên, thao tác dưới */
+:root{--bg:#151b1d;--fg:#e6eeea;--panel:#20292c;--line:#45575b;--acc:#ffab40;--dim:#98aba6;--dial:#fbf8ec;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif;overflow:hidden}
+#app{height:100%;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:5px;padding-block:5px;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));box-sizing:border-box}
+button,input{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer;touch-action:manipulation}
+button.on{background:var(--acc);border-color:var(--acc);color:#151b1d;font-weight:700}
+#msg{position:absolute;left:6px;top:6px;right:52px;font-size:12.5px;background:rgba(21,27,29,.88);border-left:3px solid var(--acc);border-radius:6px;padding:6px 8px;pointer-events:none}
+#stage{flex:1;min-height:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+#view{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.cam{position:absolute;top:6px;right:6px;display:flex;flex-direction:column;gap:4px}
+.cam button{width:38px;height:38px;padding:0;opacity:.9}
+#sel{position:absolute;left:4px;right:4px;bottom:4px;display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px}
+#sel button{padding:9px 8px;font-size:13px;flex:1;min-width:72px}
+#book summary{font-weight:700;padding:8px 0;cursor:pointer}
+.sheet{position:absolute;inset:0;z-index:2;background:var(--panel);overflow:auto;padding:12px;font-size:13px}
+#menu{position:absolute;inset:0;background:var(--panel);overflow:auto;padding:12px;font-size:13px}
+#menu li{margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:5px}
+.row>button{flex:1}
+</style>
+<div id="app">
+ <div id="stage">
+  <canvas id="view" aria-label="Bàn thực hành 3D"></canvas>
+  <div class="cam"><button id="home" aria-label="Toàn bàn">⌂</button><button id="near" aria-label="Nhìn đầu dây">🔍</button><button id="topv" aria-label="Nhìn từ trên">⬇</button><button id="bookb" aria-label="Sổ tra cứu">📖</button><button id="more" aria-label="Menu">☰</button></div>
+  <div id="msg" role="status" hidden></div>
+<div id="book" class="sheet" hidden><button id="bookx">✕ Đóng sổ</button>
+<details open><summary>Nhận biết loại động cơ</summary><ul><li><b>3 dây:</b> 1 pha, chạy + đề chung 1 đầu (quạt, bơm nhỏ).</li><li><b>4 dây:</b> 1 pha, 2 cuộn riêng.</li><li><b>6 dây:</b> đo Ω ra 3 cặp bằng nhau là 3 pha. Có 1 cặp gần 0 Ω (ly tâm) và 2 cặp khác nhau là 1 pha.</li><li><b>8 dây:</b> 3 pha (3 cặp bằng nhau) + 2 dây ly tâm.</li></ul></details>
+<details><summary>3 pha: đấu tam giác Δ</summary><svg viewBox="0 0 300 92" style="width:100%;max-width:330px;fill:none;stroke:currentColor;stroke-width:2;font-size:12px"><path d="M150 12L90 76H210Z"/><text x="118" y="10" fill="currentColor" stroke="none">U1·W2</text><text x="40" y="88" fill="currentColor" stroke="none">V1·U2</text><text x="214" y="88" fill="currentColor" stroke="none">W1·V2</text></svg><p>Mỗi cuộn ăn đúng điện áp dây. Motor Δ/Y 220/380V dùng Δ với lưới 3 pha 220V hoặc chạy lưới 1 pha 220V.</p></details>
+<details><summary>3 pha: đấu sao Y</summary><svg viewBox="0 0 300 92" style="width:100%;max-width:330px;fill:none;stroke:currentColor;stroke-width:2;font-size:12px"><path d="M150 46V10M150 46L100 80M150 46L200 80"/><text x="158" y="16" fill="currentColor" stroke="none">U1</text><text x="78" y="86" fill="currentColor" stroke="none">V1</text><text x="206" y="86" fill="currentColor" stroke="none">W1</text><text x="158" y="46" fill="currentColor" stroke="none">U2·V2·W2</text></svg><p>Chụm 3 đầu cuối, 3 đầu còn lại vào A B C. Motor 220/380V dùng Y với lưới 380V. Đảo 2 pha bất kỳ là đảo chiều.</p></details>
+<details><summary>3 pha chạy lưới 1 pha</summary><p>Đấu Δ. L, N vào 2 đỉnh. Tụ ngậm nối từ đỉnh thứ ba sang L hoặc N (đổi bên là đảo chiều). Tụ đề nối tiếp ly tâm, song song tụ ngậm. Công suất còn khoảng 60–70%. Kinh nghiệm: tụ ngậm cỡ 60–70 µF cho mỗi kW.</p></details>
+<details><summary>1 pha: sơ đồ đấu đề</summary><svg viewBox="0 0 300 92" style="width:100%;max-width:330px;fill:none;stroke:currentColor;stroke-width:2;font-size:12px"><path d="M20 20H280M20 78H280M80 20V30q18 5 0 10q18 5 0 10q18 5 0 10V78M180 20V24M170 24H190M170 31H190M180 31V40L194 52M180 54V58q18 4 0 8q18 4 0 8V78"/><text x="4" y="16" fill="currentColor" stroke="none">L</text><text x="4" y="90" fill="currentColor" stroke="none">N</text><text x="90" y="50" fill="currentColor" stroke="none">chạy</text><text x="194" y="30" fill="currentColor" stroke="none">tụ đề</text><text x="198" y="50" fill="currentColor" stroke="none">ly tâm</text><text x="194" y="72" fill="currentColor" stroke="none">đề</text></svg><p><b>3 đầu:</b> C vào N, R vào L, S qua tụ vào L.<br><b>4 đầu:</b> cuộn chạy vào L–N, cuộn đề qua tụ vào L–N. Đảo 2 đầu đề là đảo chiều.<br><b>6 đầu:</b> như 4 đầu, thêm ly tâm nối tiếp cuộn đề.</p></details>
+<details><summary>Xác định cực tính bằng pin 9V</summary><p>Pin chạm cuộn 1, VOM DC mA ở cuộn 2. Lúc vừa chạm kim quay thuận thì đầu ở que đen cùng tên với đầu nối pin (+).</p></details></div>
+  <div id="sel" hidden></div>
+  <div id="menu" hidden>
+   <div class="row"><button id="close">✕ Đóng</button><button id="ans">Xem đáp án</button></div>
+   <div class="row" style="margin-top:5px"><button id="untie">Trả dây về chỗ cũ</button><button id="fix">Thay đồ hỏng</button></div>
+   <p><b>Đổi loại motor</b></p><div class="row"><button data-m="m3">3 pha 6 đầu</button><button data-m="m3k">3 pha 8 đầu</button><button data-m="s3">1 pha 3 đầu</button><button data-m="s4">1 pha 4 đầu</button><button data-m="s6">1 pha 6 đầu</button></div>
+   <p><b>Motor 1 pha</b> (số đầu = tổng số dây ló ra)</p><ul>
+<li><b>3 đầu (C, R, S):</b> đo 3 cặp. Cặp Ω lớn nhất là R–S, đầu còn lại là chung C. Từ C: Ω nhỏ là chạy R, Ω lớn là đề S. Ly tâm nằm trong motor.</li>
+<li><b>4 đầu:</b> 2 cặp. Cặp Ω nhỏ là chạy, cặp lớn là đề. Đảo 2 đầu đề thì đảo chiều. Ly tâm nằm trong motor.</li>
+<li><b>6 đầu:</b> 2 chạy, 2 đề, 2 ly tâm. Cặp dưới 5 Ω là ly tâm, 2 cặp còn lại như motor 4 đầu.</li>
+<li><b>Đấu đề:</b> 3/4 đầu: nguồn → tụ đề → đầu đề. 6 đầu: nguồn → tụ đề → ly tâm → cuộn đề → nguồn. Tụ ngậm (nếu dùng) nối từ nguồn thẳng tới cuộn đề.</li>
+</ul>
+   <p><b>Motor 3 pha từng bước</b></p><ol>
+<li><b>Tìm cặp:</b> VOM thang Ω×1, cho 2 que chạm từng cặp dây. 3 pha 6 đầu không có dây ly tâm. 3 cuộn dây bằng nhau (10–50 Ω), cặp ly tâm dưới 5 Ω, khác cuộn thì ∞. Số đổi mỗi lần tải lại trang.</li>
+<li><b>Làm dấu:</b> chạm vào đầu dây rồi bấm "Thắt nút". Số nút (1–5) là dấu của mày.</li>
+<li><b>Cực tính:</b> pin 9V luôn có điện. Chạm núm VOM chọn DC 2.5mA, 2 que vào cuộn thứ hai. Kẹp pin (+) để sẵn ở một đầu cuộn thứ nhất, kéo kẹp (−) chạm đầu còn lại và nhìn kim <b>lúc vừa chạm</b> (lúc nhấc ra kim giật ngược, đừng đọc nhầm). Kim quay thuận: đầu ở que <b>đen</b> cùng tên với đầu nối pin (+). Kim giật ngược: đầu ở que <b>đỏ</b> cùng tên. Làm tương tự với cuộn thứ ba.</li>
+<li><b>Đấu Δ</b> (cuộn 220V): cho chạm U1+W2, V1+U2, W1+V2.</li>
+<li><b>Lên nguồn 1 pha:</b> phích vào 2 điểm nối. Tụ ngậm nối từ điểm nối thứ ba sang một điểm nguồn. Tụ đề nối tiếp ly tâm, rồi song song với tụ ngậm. Đổi chiều quay: chuyển chân tụ sang điểm nguồn kia.</li>
+<li><b>Đo dòng:</b> chạm vào đầu dây rồi bấm "Kẹp ampe".</li>
+<li><b>Nguồn:</b> chạm CB dưới domino để đóng/cắt 3 pha. Chạm phích để cắm/rút. Chạm motor để mồi trục.</li>
+<li>Ngoài đời: cắt điện mới được nối dây, xả tụ trước khi chạm, nối xong phải bọc cách điện.</li>
+</ol>
+<small>Mô hình dùng để hiểu nguyên lý, số đo chỉ mang tính minh họa. Nguồn 3 pha 380V: cuộn 220V phải đấu sao.</small>
+  </div>
+ </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+function el(t,a,p,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p&&p.appendChild(e);return e}
+const names=['U1','U2','V1','V2','W1','W2','K1','K2'];
+const truth=names.slice();for(let i=7;i>0;i--){const j=Math.random()*(i+1)|0;[truth[i],truth[j]]=[truth[j],truth[i]]}
+const P={};
+function pt(id,x,y,cap,fill){P[id]={id,x,y,cap,fill,label:''}}
+truth.forEach((t,i)=>pt('L'+i,25+i*44.3,165,'','var(--wire)'));
+pt('red',40,300,'que đỏ','var(--red)');pt('black',100,300,'que đen','var(--blk)');
+pt('bp',245,262,'pin +','var(--red)');pt('bm',310,262,'pin −','var(--blk)');
+pt('cr1',40,360,'ngậm','var(--acc)');pt('cr2',100,360,'ngậm','var(--acc)');
+pt('cs1',245,360,'đề','var(--acc)');pt('cs2',315,360,'đề','var(--acc)');
+pt('p1',40,480,'phích','var(--wire)');pt('p2',100,480,'phích','var(--wire)');
+['A','B','C','N'].forEach((n,i)=>pt(n,185+i*46,512,n,'var(--wire)'));
+const leadOf=n=>'L'+truth.indexOf(n);
+
+/* nối dây bằng tiếp xúc */
+let groups=[],selected=null,clamp=null,plug=false,cb=false,range='x1',answer=false;
+const gOf=id=>groups.find(g=>g.has(id));
+const HOME={};for(const id in P)HOME[id]={x:P[id].x,y:P[id].y};
+const TOUCH=19;let held=null,recent=[];
+function touch(){const ids=Object.keys(P).filter(id=>id!==held),root={};ids.forEach(id=>root[id]=id);const f=i=>root[i]===i?i:(root[i]=f(root[i]));
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const a=P[ids[i]],b=P[ids[j]];if(Math.hypot(a.x-b.x,a.y-b.y)<=TOUCH)root[f(ids[i])]=f(ids[j])}
+ const m={};ids.forEach(id=>(m[f(id)]=m[f(id)]||[]).push(id));groups=Object.values(m).filter(g=>g.length>1).map(g=>new Set(g))}
+const fixed=id=>'ABCN'.includes(id);
+function goHome(id){Object.assign(P[id],HOME[id])}
+function snap(id){const p=P[id];let best=null,d=34;for(const k in P){if(k===id||(fixed(id)&&fixed(k)))continue;const q=Math.hypot(P[k].x-p.x,P[k].y-p.y);if(q<d){d=q;best=k}}if(!best)return;
+ const t=P[best];let a=Math.atan2(p.y-t.y,p.x-t.x);
+ for(let i=0;i<12;i++){const u=a+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/6,x=t.x+14*Math.cos(u),y=t.y+14*Math.sin(u);
+  if(i===11||!Object.keys(P).some(k=>k!==id&&k!==best&&Math.hypot(P[k].x-x,P[k].y-y)<11)){p.x=x;p.y=y;return}}}
+/* số phức */
+const C=(r,i=0)=>({r,i}),add=(a,b)=>C(a.r+b.r,a.i+b.i),sub=(a,b)=>C(a.r-b.r,a.i-b.i),mul=(a,b)=>C(a.r*b.r-a.i*b.i,a.r*b.i+a.i*b.r),div=(a,b)=>{const d=b.r*b.r+b.i*b.i;return C((a.r*b.r+a.i*b.i)/d,(a.i*b.r-a.r*b.i)/d)},abs=a=>Math.hypot(a.r,a.i),pol=(m,d)=>C(m*Math.cos(d*Math.PI/180),m*Math.sin(d*Math.PI/180));
+function solve(A,b){const n=b.length;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(abs(A[r][c])>abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];if(abs(A[c][c])<1e-12)continue;for(let r=c+1;r<n;r++){if(!A[r][c].r&&!A[r][c].i)continue;const f=div(A[r][c],A[c][c]);for(let k=c;k<n;k++)A[r][k]=sub(A[r][k],mul(f,A[c][k]));b[r]=sub(b[r],mul(f,b[c]))}}const x=Array(n).fill(C(0));for(let r=n-1;r>=0;r--){let s=b[r];for(let k=r+1;k<n;k++)s=sub(s,mul(A[r][k],x[k]));x[r]=abs(A[r][r])<1e-12?C(0):div(s,A[r][r])}return x}
+/* mạch: br = nhánh có ẩn dòng (v_a - v_b - ΣZ·i = E), ad = dẫn nạp */
+function net(br,ad,inj){const node={};let n=0;groups.forEach(g=>{g.forEach(id=>node[id]=n);n++});for(const id in P)if(node[id]==null)node[id]=n++;const N=n+br.length,A=Array.from({length:N},()=>Array.from({length:N},()=>C(0))),b=Array(N).fill(C(0));const acc=(r,c,v)=>A[r][c]=add(A[r][c],v);for(let i=0;i<n;i++)acc(i,i,C(1e-8));ad.forEach(([p,q,y])=>{const a=node[p],c=node[q];acc(a,a,y);acc(c,c,y);acc(a,c,C(-y.r,-y.i));acc(c,a,C(-y.r,-y.i))});br.forEach((e,k)=>{const j=n+k,a=node[e.a],c=node[e.b];acc(a,j,C(1));acc(c,j,C(-1));acc(j,a,C(1));acc(j,c,C(-1));br.forEach((f,m)=>{const z=e.z(f,m);if(z)acc(j,n+m,C(-z.r,-z.i))});b[j]=e.E||C(0)});if(inj){b[node[inj[0]]]=C(1);b[node[inj[1]]]=C(-1)}const x=solve(A,b);return{V:id=>x[node[id]],I:k=>x[n+k],node}}
+const R1=8,XL=6,RR=7,XR=6,XM=120,W=314,CR=40e-6,CS=120e-6;
+/* điện trở đo được: random mỗi lần tải trang, 3 cuộn bằng nhau */
+const RW=10+Math.floor(Math.random()*41),RK=(5+Math.floor(Math.random()*45))/10;
+/* các loại motor: names = đầu dây, coils = cuộn (a,b đầu; th góc lệch; k tỉ lệ số vòng) */
+/* số đầu = tổng số dây ló ra; 3p 8 và 1p 6 có 2 dây ly tâm trong đó */
+const MOTORS={m3:'3 pha 6 đầu',m3k:'3 pha 8 đầu',s3:'1 pha 3 đầu',s4:'1 pha 4 đầu',s6:'1 pha 6 đầu'};
+const LEADS={m3:['U1','U2','V1','V2','W1','W2'],m3k:names,s3:['C','R','S'],s4:['R1','R2','S1','S2'],s6:['R1','R2','S1','S2','K1','K2']};
+const hasK=()=>truth.includes('K1');
+/* 1 pha 3/4 đầu: ly tâm nằm trong motor, nối tiếp cuộn đề */
+const cut_=c=>c.inner&&swOpen,inR=c=>c.inner?RK:0;
+let motorType='m3k',coils=[],PH=3;
+const rnd=(a,b)=>Math.round((a+Math.random()*(b-a))*10)/10;
+function makeCoils(){
+ const c=(id,a,b,o)=>({id,a:leadOf(a),b:leadOf(b),th:0,k:1,R:8,X:6,Rm:RW,vmax:270,imax:4.5,...o});
+ PH=motorType[0]==='m'?3:2;
+ if(PH===3)return['U','V','W'].map((x,i)=>c(x,x+'1',x+'2',{th:i*120}));
+ const run=Math.round(rnd(10,28)),start=Math.round(run*rnd(1.6,2.2));
+ const main={R:4,imax:6,Rm:run},aux={th:90,R:10,imax:4,vmax:420,Rm:start};
+ if(motorType==='s3')return[c('chay','R','C',main),c('de','S','C',{...aux,inner:true})];
+ return[c('chay','R1','R2',main),c('de','S1','S2',{...aux,inner:motorType==='s4'})]}
+let n=0,heat=[0,0,0],csHeat=0,swOpen=false,burnt=false,csDead=false,vomDead=false,warn='',sim=null,cur={};
+function branch(id,a,b,R,E){const e={id,a,b,E};e.z=f=>f===e?C(R):null;return e}
+function para(s){const zm=C(0,XM),zr=C(RR/s,XR);return{z:div(mul(zm,zr),add(zm,zr)),k:div(zm,add(zm,zr))}}
+function sl(x){return Math.abs(x)<.006?.006:x}
+function acSolve(){
+ const f=para(sl(1-n)),bk=para(sl(1+n)),br=[];
+ if(!burnt)coils.forEach((c,i)=>{if(cut_(c))return;const e={id:c.id,a:c.a,b:c.b,i};e.z=o=>{if(o.i==null)return null;const q=coils[o.i],d=c.th-q.th,m=c.k*q.k/PH;let z=add(mul(f.z,pol(m,-d)),mul(bk.z,pol(m,d)));if(o.i===i)z=add(z,C(c.R,c.X));return z};br.push(e)});
+ if(!swOpen&&hasK())br.push(branch('sw',leadOf('K1'),leadOf('K2'),.05));
+ if(plug)br.push(branch('plug','p1','p2',.3,C(220)));
+ if(cb)['A','B','C'].forEach((p,i)=>br.push(branch(p,p,'N',.3,pol(220,-120*i))));
+ const ad=[['cr1','cr2',C(0,W*CR)]];if(!csDead)ad.push(['cs1','cs2',C(0,W*CS)]);
+ if(range[0]==='a')ad.push(['red','black',C(1e-5)]);
+ const s=net(br,ad);const I={};br.forEach((e,k)=>I[e.id]=s.I(k));return{s,I,f,bk,br}
+}
+/* đo Ω và xung pin */
+function ohm(){const br=[];if(!burnt)coils.forEach(c=>{if(!cut_(c))br.push(branch(c.id,c.a,c.b,c.Rm+inR(c)))});if(!swOpen&&hasK())br.push(branch('sw',leadOf('K1'),leadOf('K2'),RK));const s=net(br,[],['red','black']);if(s.node.red===s.node.black)return 0;const r=abs(sub(s.V('red'),s.V('black')));return r>1e6?Infinity:r}
+function dc(dt){const br=[],L=.3,M=(i,j)=>{const p=coils[i],q=coils[j];return L*p.k*q.k*(i===j?1.05:Math.cos((p.th-q.th)*Math.PI/180))},cur=[];if(!burnt)coils.forEach((c,i)=>{if(cut_(c))return;const e={a:c.a,b:c.b,i};e.z=o=>o.i==null?null:C((o.i===i?c.Rm+inR(c):0)+(dt?M(i,o.i)/dt:0));cur[i]=br.length;br.push(e)});if(!swOpen&&hasK())br.push(branch('sw',leadOf('K1'),leadOf('K2'),RK));br.push(branch('bat','bp','bm',3,C(9)));const s=net(br,[['red','black',C(1/1000)]]);return{v:sub(s.V('red'),s.V('black')).r,I:coils.map((c,i)=>cur[i]==null?0:s.I(cur[i]).r)}}
+/* pin luôn có điện: kim giật lúc dòng qua cuộn dây vừa đóng hoặc vừa ngắt */
+function battery(){const I=dc(0).I,had=wasI.some(x=>Math.abs(x)>.05),has=I.some(x=>Math.abs(x)>.05),changed=I.some((x,i)=>Math.abs(x-(wasI[i]||0))>.05);wasI=I;
+ const now=has?dc(.001).v:0;
+ if(changed){kick=has?now:had?-pulse:0;clearTimeout(kickT);kickT=setTimeout(()=>kick=0,700)}
+ if(has)pulse=now}
+
+/* đồng hồ kim */
+const RNG=[['off','OFF'],['x1','Ω×1'],['x1k','Ω×1k'],['dmA','DC 2.5mA'],['d10','DC 10V'],['a250','AC 250V'],['a500','AC 500V']];
+let kick=0,pos=0,reading="0",kickT=0,pulse=0,wasI=[0,0,0];
+function target(){
+ if(vomDead||range==='off')return[0,vomDead?'VOM cháy rồi':'đang tắt'];
+ const live=sim?abs(sub(sim.s.V('red'),sim.s.V('black'))):0;
+ if(range[0]==='x'){if(live>5){vomDead=true;warn='💥 Đo Ω khi đang có điện: cháy đồng hồ. Ngoài đời là toang thật, cắt điện trước khi đo.';return[0,'cháy']}const r=ohm(),mid=range==='x1'?20:20000;const q=r===Infinity?0:mid/(mid+r);const u=range==='x1'?r:r/1000;return[q,r===Infinity?'∞':(u<100?u.toFixed(1):Math.round(u))+(range==='x1'?' Ω':' kΩ')]}
+ if(range[0]==='a'){const m=range==='a250'?250:500;if(live>m*1.2)warn='Quá thang AC, chuyển thang cao hơn!';return[Math.min(live/m,1.05),live.toFixed(0)+' V~']}
+ const full=range==='dmA'?2.5:10;
+ if(live>5)return[(Math.random()-.5)*.04,'đang là điện AC'];
+ const steady=dc(0).v;let v=Math.abs(steady)>.05?steady:kick;
+ const q=Math.max(-.08,Math.min(1.05,v/full));
+ return[q,Math.abs(v)<.01?'0':v>0?'kim quay THUẬN ▶':'◀ kim quay NGƯỢC']
+}
+
+
+/* ===== cảnh 3D ===== */
+const T=THREE, V=(x,y,z)=>new T.Vector3(x,y,z);
+const cv=$('view'), ren=new T.WebGLRenderer({canvas:cv,antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene();scene.background=new T.Color(0x243033);
+const cam=new T.PerspectiveCamera(40,1,.5,300);
+scene.add(new T.HemisphereLight(0xffffff,0x35403c,.75));
+const sun=new T.DirectionalLight(0xffffff,.65);sun.position.set(-9,24,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20});scene.add(sun);
+const mat=(c,m=.1,r=.6)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+function mesh(g,m,x,y,z,par){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;(par||scene).add(o);return o}
+const bx=(w,h,d,c,x,y,z,par)=>mesh(new T.BoxGeometry(w,h,d),mat(c),x,y,z,par);
+const cyl=(r1,r2,h,c,x,y,z,par,m=.1,seg=28)=>mesh(new T.CylinderGeometry(r1,r2,h,seg),mat(c,m,.5),x,y,z,par);
+const cache={};
+function tex(text,color,bgc){const k=text+color+bgc;if(cache[k])return cache[k];const c=document.createElement('canvas'),g=c.getContext('2d');g.font='bold 44px system-ui,sans-serif';c.width=Math.ceil(g.measureText(text).width)+24;c.height=60;g.font='bold 44px system-ui,sans-serif';if(bgc){g.fillStyle=bgc;g.fillRect(0,0,c.width,c.height)}g.fillStyle=color;g.textBaseline='middle';g.textAlign='center';g.fillText(text,c.width/2,32);const t=new T.CanvasTexture(c);t.minFilter=T.LinearFilter;return cache[k]={t,w:c.width/60}}
+function tag(text,color,bgc,h,par){const q=tex(text,color,bgc),s=new T.Sprite(new T.SpriteMaterial({map:q.t,depthTest:false,transparent:true}));s.scale.set(q.w*h,h,1);s.renderOrder=5;(par||scene).add(s);return s}
+function flat(text,x,y,z,h){const q=tex(text,'#ffffff'),m=new T.Mesh(new T.PlaneGeometry(q.w*h,h),new T.MeshBasicMaterial({map:q.t,transparent:true}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m)}
+const W3=(x,y,h=.5)=>V((x-180)/20,h,(y-300)/20);
+
+/* bàn gỗ */
+bx(21,.6,33,0x8a6a48,0,-.31,0);
+/* động cơ */
+const motor=new T.Group();motor.position.set(0,2.5,-12.4);scene.add(motor);
+const bodyMat=mat(0x3f6f8f,.5,.45);
+const lay=o=>{o.rotation.z=Math.PI/2;return o};
+lay(mesh(new T.CylinderGeometry(2,2,4.6,32),bodyMat,0,0,0,motor));
+for(let i=-5;i<=5;i++)lay(mesh(new T.CylinderGeometry(2.22,2.22,.13,32),bodyMat,i*.38,0,0,motor));
+lay(cyl(1.7,1.7,.5,0x9aa5ab,2.5,0,0,motor,.6));lay(cyl(1.85,1.85,1,0x2b3336,-2.8,0,0,motor,.4));
+bx(5,.4,3.6,0x2b3336,0,-2.25,0,motor);bx(2,.9,1.3,0x2b3336,0,.9,1.9,motor);
+const rotor=new T.Group();rotor.position.x=3.4;motor.add(rotor);
+lay(cyl(.4,.4,1.6,0xd8dde0,0,0,0,rotor,.9));
+lay(cyl(1.2,1.2,.4,0xc8ced2,.6,0,0,rotor,.8));
+bx(.12,.35,2.1,0x333333,.85,0,0,rotor);bx(.14,.5,.5,0xffab40,.86,.85,0,rotor);
+const smoke=[];for(let i=0;i<9;i++){const o=new T.Mesh(new T.SphereGeometry(.55,10,8),new T.MeshBasicMaterial({color:0x777777,transparent:true,opacity:.4}));o.visible=false;scene.add(o);smoke.push(o)}
+
+/* VOM kim */
+const VX=-5.4,VZ=-3.7;
+bx(7.8,.6,5.6,0xc9a227,VX,.3,VZ);bx(7.3,.04,3.55,0x222222,VX,.62,VZ-.85);
+const face=document.createElement('canvas');face.width=640;face.height=300;const fg=face.getContext('2d'),faceTex=new T.CanvasTexture(face);faceTex.anisotropy=8;
+const fm=new T.Mesh(new T.PlaneGeometry(7.1,3.33),new T.MeshBasicMaterial({map:faceTex}));fm.rotation.x=-Math.PI/2;fm.position.set(VX,.66,VZ-.85);scene.add(fm);
+const knob=new T.Group();knob.position.set(VX,.85,VZ+1.85);scene.add(knob);
+cyl(.85,.95,.5,0x1b1b1b,0,0,0,knob);bx(.2,.1,.8,0xffffff,0,.3,-.4,knob);
+flat('◀ NÚM VẶN',VX+2.4,.63,VZ+1.85,.55);
+let faceKey='';
+function paintFace(){const k=range+pos.toFixed(3)+reading;if(k===faceKey)return;faceKey=k;
+ const cx=320,cy=330,at=(q,r)=>{const a=(-45+90*q)*Math.PI/180;return[cx+r*Math.sin(a),cy-r*Math.cos(a)]};
+ const arc=(r,c)=>{fg.strokeStyle=c;fg.lineWidth=3;fg.beginPath();fg.arc(cx,cy,r,Math.PI*1.25,Math.PI*1.75);fg.stroke()};
+ const tick=(q,r1,r2,w)=>{fg.lineWidth=w;fg.beginPath();fg.moveTo(...at(q,r1));fg.lineTo(...at(q,r2));fg.stroke()};
+ fg.fillStyle='#fbf8ec';fg.fillRect(0,0,640,300);fg.textAlign='center';fg.textBaseline='middle';
+ const ohmR=range[0]==='x',max={dmA:2.5,d10:10,a250:250,a500:500,off:10}[range]||10;
+ arc(285,ohmR?'#0a6b3d':'#9bbfae');fg.fillStyle=fg.strokeStyle=ohmR?'#0a6b3d':'#9bbfae';fg.font='bold 25px sans-serif';
+ [['∞',0],['100',1/6],['50',2/7],['20',.5],['10',2/3],['5',.8],['0',1]].forEach(([t,q])=>{tick(q,285,298,3);fg.fillText(t,...at(q,316))});
+ fg.fillStyle=fg.strokeStyle=ohmR?'#999':'#111';arc(225,fg.strokeStyle);
+ for(let i=0;i<=20;i++)tick(i/20,225,i%4?236:246,i%4?2:4);
+ for(let i=0;i<=5;i++)fg.fillText(String(+(i*max/5).toFixed(1)),...at(i/5,203));
+ fg.fillStyle='#111';fg.font='bold 30px sans-serif';fg.fillText((RNG.find(r=>r[0]===range)||[])[1],90,272);fg.fillText(reading,490,272);
+ fg.strokeStyle='#c3272b';fg.lineWidth=6;fg.beginPath();fg.moveTo(cx,cy);fg.lineTo(...at(pos,292));fg.stroke();
+ faceTex.needsUpdate=true;knob.rotation.y=-(-135+45*RNG.findIndex(r=>r[0]===range))*Math.PI/180}
+/* pin 9V */
+bx(3.4,1.5,2.6,0x1d1d1f,4.9,.75,-4.6);bx(3.42,.5,2.62,0xc97b2c,4.9,1.0,-4.6);
+cyl(.35,.35,.3,0xd0d0d0,4.1,1.6,-3.9,null,.9);cyl(.45,.45,.3,0xd0d0d0,5.7,1.6,-3.9,null,.9,6);
+flat('PIN 9V',4.9,1.53,-5.1,.8);
+/* tụ */
+const capMesh=(x,z,len,c,body)=>{const g=new T.Group();g.position.set(x,1.1,z);scene.add(g);lay(cyl(1.05,1.05,len,c,0,0,0,g,body));lay(cyl(.9,.9,len+.25,0xb9c0c4,0,0,0,g,.8));return g};
+capMesh(-5.5,5.6,3.8,0xaeb6ba,.7);const csCap=capMesh(5,5.6,3.8,0x23282b,.2);
+flat('NGẬM 40µF',-5.5,.02,7.4,.75);flat('ĐỀ 120µF',5,.02,7.4,.75);
+/* phích + ổ cắm */
+const plugG=new T.Group();plugG.position.set(-5.5,0,11.4);scene.add(plugG);
+bx(2.6,1.2,2,0xe8e4da,0,.6,0,plugG);[-.5,.5].forEach(x=>cyl(.18,.18,1,0xd9b24a,x,.6,1.4,plugG,.9).rotation.x=Math.PI/2);
+bx(3.2,1.3,1.6,0x3a4246,-5.5,.65,14.2);flat('Ổ 220V L|N',-5.5,1.32,14.2,.65);flat('chạm phích: cắm / rút',-5.5,.02,15.7,.6);
+/* domino 3 pha + CB */
+bx(8.6,1.4,2.2,0x56626a,3.7,.7,12.1);flat('NGUỒN 380/220V',3.5,1.42,12.5,.75);
+const lamp=mesh(new T.SphereGeometry(.28,16,12),new T.MeshBasicMaterial({color:0x335533}),7.5,1.5,12.5);
+bx(3.6,.9,2.4,0xe8e4da,3.7,.45,15);const levers=new T.Group();levers.position.set(3.7,.9,15);scene.add(levers);
+[-1.1,0,1.1].forEach(x=>bx(.75,1,.4,0x222222,x,.4,0,levers));bx(3,.3,.3,0xd32f2f,0,.95,0,levers);
+flat('CB 3P',6.9,.02,15,.7);
+/* cọc / đầu kẹp */
+const COL={red:0xd32f2f,black:0x151515,bp:0xd32f2f,bm:0x151515,A:0xf4c20d,B:0x2e9e5b,C:0xd32f2f,N:0x2f6fd1};
+const FROM={red:V(-8.6,.5,-1.1),black:V(-2.2,.5,-1.1),bp:V(4.1,1.7,-3.9),bm:V(5.7,1.7,-3.9),
+ cr1:V(-7.5,1.1,5.6),cr2:V(-3.5,1.1,5.6),cs1:V(3,1.1,5.6),cs2:V(7,1.1,5.6),p1:V(-6,.6,10.7),p2:V(-5,.6,10.7),
+ A:V(.25,1.1,11.3),B:V(2.55,1.1,11.3),C:V(4.85,1.1,11.3),N:V(7.15,1.1,11.3)};
+const term={};
+
+for(const id in P){const g=new T.Group();scene.add(g);const c=COL[id]!=null?COL[id]:(id[0]==='L'?0x6d777e:0xe0841a);
+ cyl(.2,.3,.9,c,0,0,0,g,.2,14);cyl(.14,.14,.4,0xd9b24a,0,.6,0,g,.9,12);
+ const ring=mesh(new T.TorusGeometry(.55,.09,8,28),new T.MeshBasicMaterial({color:0xffab40}),0,.1,0,g);ring.rotation.x=Math.PI/2;
+ const cap=P[id].cap?tag(P[id].cap,'#ffffff','rgba(0,0,0,.55)',.62,g):null;if(cap)cap.position.set(0,-.1,.95);
+ term[id]={g,ring,c,lab:null,key:''}}
+const wires=new T.Group(),nuts=new T.Group();scene.add(wires,nuts);
+const curves={},beads=[];
+function tube(curve,r,color,par){const m=new T.Mesh(new T.TubeGeometry(curve,28,r,8),mat(color,.05,.55));m.castShadow=true;par.add(m)}
+function empty(g){while(g.children.length){const o=g.children.pop();o.geometry&&o.geometry.dispose()}}
+let dirty=true;const draw=()=>{dirty=true};
+function rebuild(){dirty=false;empty(wires);empty(nuts);
+ for(const id in P){const p=P[id],e=term[id],at=W3(p.x,p.y);e.g.position.copy(at);e.ring.visible=selected===id;e.g.visible=p.x>-900;if(p.x<=-900)continue;
+  const i=id[0]==='L'?+id[1]:-1;
+  const a=i>=0?V(-.84+i*.24,3.4,-9.9):FROM[id];
+  const mid1=i>=0?V(a.x*2.2,3,-8.8):V(a.x,a.y+.6,a.z+(at.z-a.z)*.35);
+  const c=curves[id]=new T.CubicBezierCurve3(a,mid1,V(at.x,1.6,at.z-(i>=0?1.2:0)),at.clone().add(V(0,-.2,0)));
+  tube(c,i>=0?.16:.12,e.c,wires);
+  for(let k=0;k<(p.knots||0);k++){const u=.86-k*.1,m=mesh(new T.TorusKnotGeometry(.2,.09,48,8),mat(0xf4f4f4),0,0,0,wires);m.position.copy(c.getPointAt(u));m.lookAt(m.position.clone().add(c.getTangentAt(u)))}
+  const key=answer&&i>=0?truth[i]:'';
+  if(key!==e.key){e.key=key;e.lab&&e.g.remove(e.lab);e.lab=null;if(key){e.lab=tag(key,'#1b1b1b','#ffcf7a',.8,e.g);e.lab.position.set(0,1.45,0)}}}
+ groups.forEach(g=>{const m=[...g].map(id=>W3(P[id].x,P[id].y,1.12));const c=m.reduce((a,v)=>a.add(v),V(0,0,0)).multiplyScalar(1/m.length);
+  m.forEach(q=>tube(new T.LineCurve3(q,c.clone().add(V(0,.01,0))),.13,'#d9b24a',nuts));
+  mesh(new T.SphereGeometry(.24,14,10),new T.MeshBasicMaterial({color:0xfff3a0}),c.x,c.y+.05,c.z,nuts)})}
+
+/* ampe kìm */
+const meter=new T.Group();scene.add(meter);
+mesh(new T.TorusGeometry(.6,.17,10,32),mat(0x222222),0,0,0,meter);
+bx(.9,1.7,.45,0xd9531e,0,-1.55,0,meter);bx(.6,.45,.02,0xbfe3c0,0,-1.3,.24,meter);
+/* biển số đo nổi */
+function live(h){const c=document.createElement('canvas');c.width=360;c.height=72;const g=c.getContext('2d'),t=new T.CanvasTexture(c);t.minFilter=T.LinearFilter;const sp=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(5*h,h,1);sp.renderOrder=6;scene.add(sp);let old='';
+ sp.set=x=>{if(x===old)return;old=x;g.clearRect(0,0,360,72);g.fillStyle='#bfe3c0';g.fillRect(0,0,360,72);g.fillStyle='#10201a';g.font='bold 46px ui-monospace,monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(x,180,39);t.needsUpdate=true};return sp}
+const ampTag=live(.95),rpmTag=live(.95);rpmTag.position.set(0,6.1,-12.4);let ampVal=0;
+
+function amps(id){if(!sim)return 0;const I=sim.I;
+ if(id[0]==='L'){let t=C(0);sim.br.forEach(e=>{if(e.id==='plug'||'ABC'.includes(e.id))return;if(e.a===id)t=add(t,I[e.id]);if(e.b===id)t=sub(t,I[e.id])});return abs(t)}
+ if(id[0]==='p')return I.plug?abs(I.plug):0;
+ if(id==='N')return abs(['A','B','C'].reduce((t,k)=>add(t,I[k]||C(0)),C(0)));
+ if('ABC'.includes(id))return I[id]?abs(I[id]):0;
+ const u=abs(sub(sim.s.V(id.slice(0,2)+'1'),sim.s.V(id.slice(0,2)+'2')));
+ return id[1]==='r'?u*W*CR:csDead?0:u*W*CS}
+/* camera + thao tác */
+const view={t:V(0,0,0),r:40,th:0,ph:.62};
+function aim(){const{t,r,th,ph}=view;cam.position.set(t.x+r*Math.sin(ph)*Math.sin(th),t.y+r*Math.cos(ph),t.z+r*Math.sin(ph)*Math.cos(th));cam.lookAt(t)}
+let VW=1,VH=1;
+function fit(){const a=VW/VH,k=Math.tan(cam.fov*Math.PI/360);return Math.max(9.8/(k*a),16*Math.cos(.42)/k)+2}
+function home(){view.t.set(0,0,.3);view.th=0;view.ph=.42;view.r=fit()}
+function resize(){const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h||(w===VW&&h===VH))return;const first=VW===1;VW=w;VH=h;ren.setSize(w,h,false);cam.aspect=w/h;if(!first)view.r=fit();cam.updateProjectionMatrix();if(first)home()}
+$('home').onclick=home;
+$('near').onclick=()=>{view.t.set(0,0,-5);view.th=0;view.ph=.6;view.r=fit()*.55};
+$('topv').onclick=()=>{view.ph=.01;view.th=0};
+$('bookb').onclick=()=>$('book').hidden=false;$('bookx').onclick=()=>$('book').hidden=true;
+$('more').onclick=()=>$('menu').hidden=false;$('close').onclick=()=>$('menu').hidden=true;
+const ray=new T.Raycaster(),floor=new T.Plane(V(0,1,0),-.5);
+function local(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function ground(x,y){ray.setFromCamera({x:x/VW*2-1,y:1-y/VH*2},cam);return ray.ray.intersectPlane(floor,V(0,0,0))}
+function pick(x,y,skip){let best=null,d=28;aim();cam.updateMatrixWorld();for(const id in P){if(id===skip)continue;const q=W3(P[id].x,P[id].y,.7).project(cam);const k=Math.hypot((q.x+1)/2*VW-x,(1-q.y)/2*VH-y)-(recent[recent.length-1]===id?6:0);if(k<d){d=k;best=id}}return best}
+const ptr=new Map();let drag=null,pinch=null;
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const[x,y]=local(e);ptr.set(e.pointerId,[x,y]);
+ if(ptr.size===2){if(drag&&drag.id&&drag.moved)drop(drag.id);drag=null;pinch=two();return}
+ if(ptr.size>2)return;const id=pick(x,y);drag={id,x,y,lx:x,ly:y,moved:false,at:null}});
+let dwell=0;
+function drop(id){clearTimeout(dwell);held=null;snap(id);recent=recent.filter(k=>k!==id);recent.push(id);touch();draw();
+ if((plug||cb)&&gOf(id)&&!vomDead)say('⚠️ Đang có điện mà chạm dây bằng tay. Ngoài đời là giật đó.')}
+function two(){const[a,b]=[...ptr.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1]),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}}
+const clip=(v,a,b)=>Math.max(a,Math.min(b,v));
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const[x,y]=local(e);ptr.set(e.pointerId,[x,y]);
+ if(pinch&&ptr.size===2){const n2=two();view.r=clip(view.r*pinch.d/Math.max(n2.d,1),9,120);const g0=ground(pinch.x,pinch.y),g1=ground(n2.x,n2.y);if(g0&&g1){view.t.x=clip(view.t.x+g0.x-g1.x,-10,10);view.t.z=clip(view.t.z+g0.z-g1.z,-15,15)}pinch=n2;return}
+ if(!drag)return;if(Math.hypot(x-drag.x,y-drag.y)>8)drag.moved=true;
+ if(drag.moved){const id=drag.id;if(!id){view.th-=(x-drag.lx)*.008;view.ph=clip(view.ph-(y-drag.ly)*.006,.01,1.35)}
+  else if(!fixed(id)){const g=ground(x,y);if(g){const p=P[id];p.x=clip(g.x*20+180,4,356);p.y=clip(g.z*20+300,130,585);
+   /* đang kéo: giữ yên 0.3s trên đầu khác mới tính là chạm, lướt ngang thì không */
+   if(!drag.at||Math.hypot(p.x-drag.at.x,p.y-drag.at.y)>6){drag.at={x:p.x,y:p.y};held=id;clearTimeout(dwell);dwell=setTimeout(()=>{held=null;touch();draw()},300);touch()}draw()}}}
+ drag.lx=x;drag.ly=y});
+function end(e,cancel){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(pinch){if(!ptr.size)pinch=null;return}
+ const d=drag;drag=null;if(!d)return;if(!d.id){if(!d.moved&&!cancel)press(d.x,d.y);return}
+ if(d.moved){if(!fixed(d.id))drop(d.id)}else if(!cancel)tap(d.id)}
+cv.addEventListener('pointerup',e=>end(e));cv.addEventListener('pointercancel',e=>end(e,true));
+cv.addEventListener('wheel',e=>{e.preventDefault();view.r=clip(view.r*(1+Math.sign(e.deltaY)*.1),9,120)},{passive:false});
+function tap(id){const same=selected===id;closePanel();if(!same){selected=id;selBar()}draw()}
+function near(x,y,at,r){const q=at.clone().project(cam),px=r*VH/(2*Math.tan(cam.fov*Math.PI/360)*cam.position.distanceTo(at));return Math.hypot((q.x+1)/2*VW-x,(1-q.y)/2*VH-y)<Math.max(px,24)}
+function press(x,y){aim();cam.updateMatrixWorld();const open=!$('sel').hidden;closePanel();
+ if(near(x,y,knob.position,1.5))return panel(RNG.map(([k,t])=>[t,()=>{range=k;kick=0;closePanel()},range===k]));
+ if(near(x,y,V(VX,.66,VZ-.85),2.4)){view.t.set(VX,0,VZ);view.th=0;view.ph=.25;view.r=fit()*.45;return}
+ if(near(x,y,V(3.7,1.2,15),1.7)){cb=!cb;warn='';say(cb?'⚡ Đã đóng CB 3 pha.':'Đã cắt CB.');return}
+ if(near(x,y,V(plugG.position.x,.8,plugG.position.z),1.5)){plug=!plug;warn='';say(plug?'🔌 Đã cắm phích 220V.':'Đã rút phích.');return}
+ if(near(x,y,motor.position,2.6))return panel([['↺ Mồi trục',()=>{if(Math.abs(n)<.3)n=-.2;closePanel()}],['↻ Mồi trục',()=>{if(Math.abs(n)<.3)n=.2;closePanel()}],['🔁 Đổi loại motor',motorMenu]]);
+ if(!open)say('')}
+
+let last3=0,flow=0;
+function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last3)/1000);last3=ms;flow+=dt;
+ resize();aim();if(dirty)rebuild();paintFace();
+ meter.visible=!!clamp;if(clamp){const c=curves[clamp],u=.4;meter.position.copy(c.getPointAt(u));meter.lookAt(meter.position.clone().add(c.getTangentAt(u)));ampTag.position.copy(meter.position).add(V(0,1.6,0));ampTag.set(ampVal.toFixed(2)+' A')}
+ ampTag.visible=!!clamp;rpmTag.visible=Math.abs(n)>.01;if(rpmTag.visible)rpmTag.set(Math.round(Math.abs(n)*1500)+' v/ph '+(n>0?'↻':'↺'));
+ levers.rotation.x=cb?-.45:.45;plugG.position.z=plug?12.35:11.4;
+ const hot=Math.min(1,Math.max(...heat)/45);bodyMat.color.setHex(burnt?0x241c18:PH===3?0x1f6b3a:0x2f8fe0);motor.scale.setScalar(PH===3?1.12:.82);bodyMat.emissive.setRGB(burnt?.08:hot*.6,0,0);
+ smoke.forEach((o,i)=>{o.visible=burnt;if(burnt){const k=(flow*.4+i/9)%1;o.position.set(Math.sin(i*2.3)*1.2+k*Math.sin(flow+i),4+k*5,-12.4);o.scale.setScalar(.4+k*1.6);o.material.opacity=.45*(1-k)}});
+ csCap.scale.set(1,csDead?1.45:1,csDead?1.45:1);
+ lamp.material.color.setHex(cb?0x4dff6a:0x335533);
+ ren.render(scene,cam)}
+function panel(items){const s=$('sel');s.textContent='';s.hidden=false;items.forEach(([t,f,on])=>{const b=document.createElement('button');b.textContent=t;if(on)b.className='on';b.onclick=f;s.appendChild(b)})}
+function closePanel(){$('sel').hidden=true;if(selected){selected=null;draw()}}
+function selBar(){if(!selected)return;const id=selected,p=P[id],again=f=>()=>{f();draw();selBar()},it=[];
+ it.push(['🪢 Thắt nút',again(()=>p.knots=Math.min(5,(p.knots||0)+1))]);
+ if(p.knots)it.push(['Gỡ 1 nút',again(()=>p.knots--)]);
+ it.push(clamp===id?['Tháo ampe kìm',()=>{clamp=null;closePanel()}]:['Kẹp ampe',()=>{clamp=id;closePanel()}]);
+ if(gOf(id)&&!fixed(id))it.push(['Tách ra',()=>{goHome(id);touch();closePanel();draw()}]);
+ panel(it)}
+document.addEventListener('pointerdown',e=>{if(e.target!==cv&&!$('sel').contains(e.target))closePanel()});
+let msgT=0,said='';
+function say(t){if(t===said)return;said=t;const m=$('msg');m.textContent=t;m.hidden=!t;clearTimeout(msgT);if(t)msgT=setTimeout(()=>m.hidden=true,6000)}
+$('untie').onclick=()=>{for(const id in P)goHome(id);touch();draw();closePanel()};
+$('fix').onclick=()=>{burnt=csDead=vomDead=false;heat=[0,0,0];csHeat=0;warn='';say('Đã thay đồ mới. Lần này nhẹ tay nha.')};
+$('ans').onclick=()=>{answer=!answer;$('ans').textContent=answer?'Giấu đáp án':'Xem đáp án';draw()};
+
+function setMotor(type){
+ motorType=type;const list=LEADS[type].slice();
+ for(let i=list.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}
+ truth.length=0;truth.push(...list);
+ for(let i=0;i<8;i++){const h=HOME['L'+i];if(i<list.length){h.x=25+i*310/(list.length-1);h.y=165}else{h.x=-999-i*60;h.y=-999}P['L'+i].knots=0}
+ for(const id in P)goHome(id);coils=makeCoils();
+ groups=[];recent=[];clamp=null;plug=cb=burnt=csDead=vomDead=swOpen=false;heat=coils.map(()=>0);csHeat=0;n=0;wasI=[];pulse=kick=0;warn='';sim=null;
+ closePanel();$('menu').hidden=true;draw();say('Đã lắp motor '+MOTORS[type]+', dây đã xáo lại.')}
+const motorMenu=()=>panel(Object.entries(MOTORS).map(([k,t])=>[t,()=>setMotor(k),motorType===k]));
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMotor(b.dataset.m));
+
+/* vòng mô phỏng */
+let last=performance.now(),angle=0;
+function tick(){
+ const t=performance.now(),dt=Math.min(.1,(t-last)/1000);last=t;
+ const on=plug||cb;sim=on?acSolve():null;let T=0,status='';
+ if(sim){
+  const{I,f,bk}=sim;
+  const src=Math.max(...['plug','A','B','C'].map(k=>I[k]?abs(I[k]):0));
+  if(src>45){plug=cb=false;warn='💥 Ngắn mạch! CB nhảy. Kiểm tra lại mấy chỗ chạm nhau.';sim=null}
+  else{
+   let Fp=C(0),Fn=C(0);coils.forEach(c=>{const i=I[c.id]||C(0);Fp=add(Fp,mul(i,pol(c.k/PH,c.th)));Fn=add(Fn,mul(i,pol(c.k/PH,-c.th)))});
+   const a=abs(mul(Fp,f.k)),b=abs(mul(Fn,bk.k));T=PH*(a*a*RR/sl(1-n)-b*b*RR/sl(1+n));
+   coils.forEach((c,i)=>{const a=I[c.id]?abs(I[c.id]):0;heat[i]=Math.max(0,(heat[i]||0)+dt*((a/c.imax)**2-1)*(a>c.imax?1:4));const u=abs(sub(sim.s.V(c.a),sim.s.V(c.b)));if(u>c.vmax&&!cut_(c)){heat[i]+=dt*7;if(!burnt)status='Có cuộn đang ăn quá áp! '}
+    if(heat[i]>45&&!burnt){burnt=true;warn='🔥 Khét lẹt, cháy cuộn dây. Do kẹt tải, đấu sai cực, sai sơ đồ, quá áp hoặc thiếu pha/thiếu đề.'}});
+   const vc=abs(sub(sim.s.V('cs1'),sim.s.V('cs2')));if(!csDead&&vc>30){csHeat+=dt;if(csHeat>6){csDead=true;warn='💥 Tụ đề phù: nó đóng điện quá lâu. Phải nối qua ly tâm, và motor phải lên tốc.'}}else csHeat=Math.max(0,csHeat-dt/2);
+   const sum=abs(Fp)+abs(Fn);if(Math.abs(n)<.1&&sum>1)status+='Motor ù, chưa quay được. ';
+   else if(Math.abs(n)>.8)status+='Motor chạy '+(n>0?'chiều thuận ↻. ':'chiều ngược ↺. ');
+   if(Math.max(...heat)>15&&!burnt)status+='Đang nóng, cắt điện kiểm tra!';
+  }}
+ const load=50+150*n*n;
+ if(Math.abs(n)<.01&&Math.abs(T)<=load)n=0;else n+=((T-(n?Math.sign(n):Math.sign(T))*load)/1800)*dt;
+ n=Math.max(-.995,Math.min(.995,n));
+ if(!swOpen&&Math.abs(n)>.75){swOpen=true}else if(swOpen&&Math.abs(n)<.4)swOpen=false;
+ angle+=n*dt*900;rotor.rotation.x=angle*Math.PI/180;
+ let a=clamp?amps(clamp):0;
+ ampVal=a;
+ if(!sim)battery();else wasI=[0,0,0];
+ const[q,txt]=target();reading=txt;pos+=(q-pos)*Math.min(1,dt*18);
+ if(warn)say(warn);else if(status)say(status);
+ if(gOf('bp')&&gOf('bp')===gOf('bm'))say('🔥 Chập 2 cực pin rồi, pin nóng kìa.');
+}
+coils=makeCoils();
+say('Chạm motor để đổi loại 1 pha / 3 pha. Kéo 2 đầu chạm nhau để nối. Chạm núm VOM để đổi thang, chạm CB để đóng điện.');
+draw();setInterval(tick,50);requestAnimationFrame(frame);
+</script>
+
+</body></html>
