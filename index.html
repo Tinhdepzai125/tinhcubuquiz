@@ -32,6 +32,10 @@ button.no{background:var(--red);border-color:var(--red);color:#fff}
 table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}td:last-child{text-align:right;font-weight:700;color:var(--yel);white-space:nowrap}
 .card{background:var(--card);border-left:6px solid var(--red);padding:10px 14px;margin:12px 0}.sq{color:var(--mut);font-size:14px}.sa{color:var(--ok);font-weight:700;font-size:17px}
 .tag{width:fit-content;font-size:13px;font-weight:700;color:var(--yel);border:1px solid var(--yel);padding:1px 8px}
+.lab-overlay{position:fixed;inset:0;z-index:50;background:#151b1d;display:flex;flex-direction:column}
+.lab-bar{position:absolute;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));z-index:2;display:flex;gap:8px}
+.lab-bar button{padding:8px 14px;font-size:14px;box-shadow:3px 3px 0 #000}
+.lab-frame{width:100%;height:100%;flex:1;border:0;display:block;background:#151b1d}
 </style>
 <main id="app"></main>
 <script>
@@ -90,6 +94,28 @@ function tips(){
  $.append(el('h2','L\u1ecbch nh\u1ed3i'),el('p','L\u00e0m h\u1ebft c\u00e1c ch\u1eb7ng \u2192 c\u00e0y c\u00e2u y\u1ebfu \u2192 thi th\u1eed. Tr\u01b0\u1edbc khi ng\u1ee7 l\u00e0m l\u1ea1i c\u00e2u y\u1ebfu, s\u00e1ng d\u1eady thi th\u1eed l\u1ea7n n\u1eefa.'));
  scrollTo(0,0)
 }
+function openLab(title,url){
+ const wrap=el('div',null,'lab-overlay');
+ const bar=el('div',null,'lab-bar');
+ const frame=document.createElement('iframe');
+ frame.className='lab-frame';
+ frame.src=url;
+ frame.title=title;
+ frame.allowFullscreen=true;
+
+ const exit=()=>{
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  wrap.remove();
+  hub();
+ };
+ const fsBtn=el('button','\u26f6 Fullscreen','',()=>{
+  (wrap.requestFullscreen||frame.requestFullscreen)?.call(wrap).catch(()=>{});
+ });
+
+ bar.append(el('button','\u2190 Tr\u1ea1m quiz','back',exit),fsBtn);
+ wrap.append(bar,frame);
+ document.body.append(wrap);
+}
 async function list(){
  if(location.hostname.endsWith('.github.io')){
   const user=location.hostname.split('.')[0],dir=location.pathname.replace(/[^/]*$/,'').split('/').filter(Boolean);
@@ -114,15 +140,30 @@ async function hub(){
  try{
   const names=(await list()).filter(n=>/^[^/?#]+\.(json|html)$/i.test(n)).sort();
   if(!names.length)box.append(el('p','Folder quiz \u0111ang tr\u1ed1ng.'));
-  for(const name of names){
+  const jsonNames=names.filter(n=>/\.json$/i.test(n)),htmlNames=names.filter(n=>/\.html$/i.test(n));
+  const entries=[],hiddenHtml=new Set();
+  for(const name of jsonNames){
    const url='quiz/'+encodeURIComponent(name);
-   if(/html$/i.test(name)){box.append(el('button',name.replace(/\.html$/i,''),'',()=>location.href=url));continue}
-   const btn=el('button',name);box.append(btn);
    try{
     const data=await(await fetch(url,{cache:'no-store'})).json();
-    if(!data.questions.every(q=>q.o[q.a]!==undefined))throw 0;
-    btn.textContent=`${data.title||name} \u00b7 ${data.questions.length} c\u00e2u`;btn.onclick=()=>open_(name,data)
-   }catch(e){btn.textContent=name+' \u00b7 file l\u1ed7i';btn.disabled=true}
+    if(data.kind==='lab'&&data.labUrl){
+     const labFile=String(data.labUrl).split('/').pop();
+     hiddenHtml.add(labFile.toLowerCase());
+     entries.push({kind:'lab',title:data.title||name.replace(/\.json$/i,''),url:'quiz/'+encodeURIComponent(labFile)});
+     continue
+    }
+    if(!Array.isArray(data.questions)||!data.questions.every(q=>q.o[q.a]!==undefined))throw 0;
+    entries.push({kind:'quiz',name,data})
+   }catch(e){entries.push({kind:'err',name})}
+  }
+  for(const name of htmlNames){
+   if(hiddenHtml.has(name.toLowerCase()))continue;
+   entries.push({kind:'lab',title:name.replace(/\.html$/i,''),url:'quiz/'+encodeURIComponent(name)})
+  }
+  for(const it of entries){
+   if(it.kind==='lab'){box.append(el('button',it.title,'',()=>openLab(it.title,it.url)))}
+   else if(it.kind==='quiz'){box.append(el('button',`${it.data.title||it.name} \u00b7 ${it.data.questions.length} c\u00e2u`,'',()=>open_(it.name,it.data)))}
+   else{const b=el('button',it.name+' \u00b7 file l\u1ed7i');b.disabled=true;box.append(b)}
   }
  }catch(e){box.append(el('p',e.message+'. M\u1edf trang qua server (xem HUONG-DAN.txt), \u0111\u1eebng b\u1ea5m m\u1edf file tr\u1ef1c ti\u1ebfp.'))}
 }
