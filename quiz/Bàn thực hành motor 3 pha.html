@@ -35,7 +35,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:#151b1d;font-weigh
 <details><summary>3 pha: đấu tam giác Δ</summary><svg viewBox="0 0 300 92" style="width:100%;max-width:330px;fill:none;stroke:currentColor;stroke-width:2;font-size:12px"><path d="M150 12L90 76H210Z"/><text x="118" y="10" fill="currentColor" stroke="none">U1·W2</text><text x="40" y="88" fill="currentColor" stroke="none">V1·U2</text><text x="214" y="88" fill="currentColor" stroke="none">W1·V2</text></svg><p>Mỗi cuộn ăn đúng điện áp dây. Motor Δ/Y 220/380V dùng Δ với lưới 3 pha 220V hoặc chạy lưới 1 pha 220V.</p></details>
 <details><summary>3 pha: đấu sao Y</summary><svg viewBox="0 0 300 92" style="width:100%;max-width:330px;fill:none;stroke:currentColor;stroke-width:2;font-size:12px"><path d="M150 46V10M150 46L100 80M150 46L200 80"/><text x="158" y="16" fill="currentColor" stroke="none">U1</text><text x="78" y="86" fill="currentColor" stroke="none">V1</text><text x="206" y="86" fill="currentColor" stroke="none">W1</text><text x="158" y="46" fill="currentColor" stroke="none">U2·V2·W2</text></svg><p>Chụm 3 đầu cuối, 3 đầu còn lại vào A B C. Motor 220/380V dùng Y với lưới 380V. Đảo 2 pha bất kỳ là đảo chiều.</p></details>
 <details><summary>3 pha chạy lưới 1 pha</summary><p>Đấu Δ. L, N vào 2 đỉnh. Tụ ngậm nối từ đỉnh thứ ba sang L hoặc N (đổi bên là đảo chiều). Tụ đề nối tiếp ly tâm, song song tụ ngậm. Công suất còn khoảng 60–70%. Kinh nghiệm: tụ ngậm cỡ 60–70 µF cho mỗi kW.</p></details>
-<details><summary>1 pha: sơ đồ đấu đề</summary><svg viewBox="0 0 300 92" style="width:100%;max-width:330px;fill:none;stroke:currentColor;stroke-width:2;font-size:12px"><path d="M20 20H280M20 78H280M80 20V30q18 5 0 10q18 5 0 10q18 5 0 10V78M180 20V24M170 24H190M170 31H190M180 31V40L194 52M180 54V58q18 4 0 8q18 4 0 8V78"/><text x="4" y="16" fill="currentColor" stroke="none">L</text><text x="4" y="90" fill="currentColor" stroke="none">N</text><text x="90" y="50" fill="currentColor" stroke="none">chạy</text><text x="194" y="30" fill="currentColor" stroke="none">tụ đề</text><text x="198" y="50" fill="currentColor" stroke="none">ly tâm</text><text x="194" y="72" fill="currentColor" stroke="none">đề</text></svg><p><b>3 đầu:</b> C vào N, R vào L, S qua tụ ngậm vào L.<br><b>4 đầu:</b> cuộn chạy vào L–N, cuộn đề qua tụ ngậm vào L–N. Đảo 2 đầu đề là đảo chiều.<br><b>6 đầu:</b> như 4 đầu, thêm ly tâm nối tiếp cuộn đề.</p></details>
+<details><summary>1 pha: sơ đồ đấu đề</summary><svg viewBox="0 0 300 92" style="width:100%;max-width:330px;fill:none;stroke:currentColor;stroke-width:2;font-size:12px"><path d="M20 20H280M20 78H280M80 20V30q18 5 0 10q18 5 0 10q18 5 0 10V78M180 20V24M170 24H190M170 31H190M180 31V40L194 52M180 54V58q18 4 0 8q18 4 0 8V78"/><text x="4" y="16" fill="currentColor" stroke="none">L</text><text x="4" y="90" fill="currentColor" stroke="none">N</text><text x="90" y="50" fill="currentColor" stroke="none">chạy</text><text x="194" y="30" fill="currentColor" stroke="none">tụ đề</text><text x="198" y="50" fill="currentColor" stroke="none">ly tâm</text><text x="194" y="72" fill="currentColor" stroke="none">đề</text></svg><p><b>3 đầu:</b> C vào N, R vào L, S qua tụ đề hoặc tụ ngậm vào L.<br><b>4 đầu:</b> cuộn chạy vào L–N, cuộn đề qua tụ đề hoặc tụ ngậm vào L–N. Đảo 2 đầu đề là đảo chiều.<br><b>6 đầu:</b> như 4 đầu, thêm ly tâm nối tiếp cuộn đề.</p></details>
 <details><summary>Xác định cực tính bằng pin 9V</summary><p>Pin chạm cuộn 1, VOM DC mA ở cuộn 2. Lúc vừa chạm kim quay thuận thì đầu ở que đen cùng tên với đầu nối pin (+).</p></details></div>
   <div id="sel" hidden></div>
   <div id="menu" hidden>
@@ -43,10 +43,10 @@ button.on{background:var(--acc);border-color:var(--acc);color:#151b1d;font-weigh
    <div class="row" style="margin-top:5px"><button id="untie">Trả dây về chỗ cũ</button><button id="fix">Thay đồ hỏng</button></div>
    <p><b>Đổi loại motor</b></p><div class="row"><button data-m="m3">3 pha 6 đầu</button><button data-m="m3k">3 pha 8 đầu</button><button data-m="s3">1 pha 3 đầu</button><button data-m="s4">1 pha 4 đầu</button><button data-m="s6">1 pha 6 đầu</button></div>
    <p><b>Motor 1 pha</b> (số đầu = tổng số dây ló ra)</p><ul>
-<li><b>3 đầu (C, R, S):</b> đo 3 cặp. Cặp Ω lớn nhất là R–S, đầu còn lại là chung C. Từ C: Ω nhỏ là chạy R, Ω lớn là đề S. Không có ly tâm, chạy bằng tụ ngậm.</li>
-<li><b>4 đầu:</b> 2 cặp. Cặp Ω nhỏ là chạy, cặp lớn là đề. Đảo 2 đầu đề thì đảo chiều. Không có ly tâm, chạy bằng tụ ngậm.</li>
+<li><b>3 đầu (C, R, S):</b> đo 3 cặp. Cặp Ω lớn nhất là R–S, đầu còn lại là chung C. Từ C: Ω nhỏ là chạy R, Ω lớn là đề S. Ly tâm nằm trong, tự ngắt tụ đề.</li>
+<li><b>4 đầu:</b> 2 cặp. Cặp Ω nhỏ là chạy, cặp lớn là đề. Đảo 2 đầu đề thì đảo chiều. Ly tâm nằm trong, tự ngắt tụ đề.</li>
 <li><b>6 đầu:</b> 2 chạy, 2 đề, 2 ly tâm. Cặp dưới 5 Ω là ly tâm, 2 cặp còn lại như motor 4 đầu.</li>
-<li><b>Đấu đề:</b> 3/4 đầu: nguồn → tụ ngậm → đầu đề (cắm luôn, không ngắt). 6 đầu: nguồn → tụ đề → ly tâm → cuộn đề → nguồn. Tụ ngậm (nếu dùng) nối từ nguồn thẳng tới cuộn đề.</li>
+<li><b>Đấu đề:</b> 3/4 đầu: nguồn → tụ đề hoặc tụ ngậm → đầu đề. 6 đầu: nguồn → tụ đề → ly tâm → cuộn đề → nguồn. Tụ ngậm (nếu dùng) nối từ nguồn thẳng tới cuộn đề.</li>
 </ul>
    <p><b>Motor 3 pha từng bước</b></p><ol>
 <li><b>Tìm cặp:</b> VOM thang Ω×1, cho 2 que chạm từng cặp dây. 3 pha 6 đầu không có dây ly tâm. 3 cuộn dây bằng nhau (10–50 Ω), cặp ly tâm dưới 5 Ω, khác cuộn thì ∞. Số đổi mỗi lần tải lại trang.</li>
@@ -116,7 +116,7 @@ function makeCoils(){
  PH=motorType[0]==='m'?3:2;
  if(PH===3)return['U','V','W'].map((x,i)=>c(x,x+'1',x+'2',{th:i*120}));
  const run=Math.round(rnd(10,28)),start=Math.round(run*rnd(1.6,2.2));
- const main={R:4,imax:6,Rm:run},aux={th:90,R:10,imax:4,vmax:420,Rm:start};
+ const main={R:4,imax:6,Rm:run},aux={th:90,R:10,imax:5.5,vmax:420,Rm:start};
  if(motorType==='s3')return[c('chay','R','C',main),c('de','S','C',aux)];
  return[c('chay','R1','R2',main),c('de','S1','S2',aux)]}
 let n=0,heat=[0,0,0],csHeat=0,swOpen=false,burnt=false,csDead=false,vomDead=false,warn='',sim=null,cur={};
@@ -129,7 +129,7 @@ function acSolve(){
  if(!swOpen&&hasK())br.push(branch('sw',leadOf('K1'),leadOf('K2'),.05));
  if(plug)br.push(branch('plug','p1','p2',.3,C(220)));
  if(cb)['A','B','C'].forEach((p,i)=>br.push(branch(p,p,'N',.3,pol(220,-120*i))));
- const ad=[['cr1','cr2',C(0,W*CR)]];if(!csDead)ad.push(['cs1','cs2',C(0,W*CS)]);
+ const ad=[['cr1','cr2',C(0,W*CR)]];const csCut=PH===2&&!hasK()&&swOpen;if(!csDead&&!csCut)ad.push(['cs1','cs2',C(0,W*CS)]);
  if(range[0]==='a')ad.push(['red','black',C(1e-5)]);
  const s=net(br,ad);const I={};br.forEach((e,k)=>I[e.id]=s.I(k));return{s,I,f,bk,br}
 }
@@ -280,7 +280,7 @@ function amps(id){if(!sim)return 0;const I=sim.I;
  if(id==='N')return abs(['A','B','C'].reduce((t,k)=>add(t,I[k]||C(0)),C(0)));
  if('ABC'.includes(id))return I[id]?abs(I[id]):0;
  const u=abs(sub(sim.s.V(id.slice(0,2)+'1'),sim.s.V(id.slice(0,2)+'2')));
- return id[1]==='r'?u*W*CR:csDead?0:u*W*CS}
+ return id[1]==='r'?u*W*CR:csDead||(PH===2&&!hasK()&&swOpen)?0:u*W*CS}
 /* camera + thao tác */
 const view={t:V(0,0,0),r:40,th:0,ph:.62};
 function aim(){const{t,r,th,ph}=view;cam.position.set(t.x+r*Math.sin(ph)*Math.sin(th),t.y+r*Math.cos(ph),t.z+r*Math.sin(ph)*Math.cos(th));cam.lookAt(t)}
@@ -349,8 +349,8 @@ function selBar(){if(!selected)return;const id=selected,p=P[id],again=f=>()=>{f(
  if(gOf(id)&&!fixed(id))it.push(['Tách ra',()=>{goHome(id);touch();closePanel();draw()}]);
  panel(it)}
 document.addEventListener('pointerdown',e=>{if(e.target!==cv&&!$('sel').contains(e.target))closePanel()});
-let msgT=0,said='';
-function say(t){if(t===said)return;said=t;const m=$('msg');m.textContent=t;m.hidden=!t;clearTimeout(msgT);if(t)msgT=setTimeout(()=>m.hidden=true,6000)}
+let msgT=0,said='',stall=0;
+function say(t){if(t===said)return;said=t;const m=$('msg');m.textContent=t;m.hidden=!t;clearTimeout(msgT);if(t&&!t.startsWith('Motor chạy'))msgT=setTimeout(()=>m.hidden=true,6000)}
 $('untie').onclick=()=>{for(const id in P)goHome(id);touch();draw();closePanel()};
 $('fix').onclick=()=>{burnt=csDead=vomDead=false;heat=[0,0,0];csHeat=0;warn='';say('Đã thay đồ mới. Lần này nhẹ tay nha.')};
 $('ans').onclick=()=>{answer=!answer;$('ans').textContent=answer?'Giấu đáp án':'Xem đáp án';draw()};
@@ -380,9 +380,9 @@ function tick(){
    const a=abs(mul(Fp,f.k)),b=abs(mul(Fn,bk.k));T=PH*(a*a*RR/sl(1-n)-b*b*RR/sl(1+n));
    coils.forEach((c,i)=>{const a=I[c.id]?abs(I[c.id]):0;heat[i]=Math.max(0,(heat[i]||0)+dt*((a/c.imax)**2-1)*(a>c.imax?1:4));const u=abs(sub(sim.s.V(c.a),sim.s.V(c.b)));if(u>c.vmax&&!cut_(c)){heat[i]+=dt*7;if(!burnt)status='Có cuộn đang ăn quá áp! '}
     if(heat[i]>45&&!burnt){burnt=true;warn='🔥 Khét lẹt, cháy cuộn dây. Do kẹt tải, đấu sai cực, sai sơ đồ, quá áp hoặc thiếu pha/thiếu đề.'}});
-   const vc=abs(sub(sim.s.V('cs1'),sim.s.V('cs2')));if(!csDead&&vc>30){csHeat+=dt;if(csHeat>6){csDead=true;warn='💥 Tụ đề phù: nó đóng điện quá lâu. Phải nối qua ly tâm, và motor phải lên tốc.'}}else csHeat=Math.max(0,csHeat-dt/2);
-   const sum=abs(Fp)+abs(Fn);if(Math.abs(n)<.1&&sum>1)status+='Motor ù, chưa quay được. ';
-   else if(Math.abs(n)>.8)status+='Motor chạy '+(n>0?'chiều thuận ↻. ':'chiều ngược ↺. ');
+   const vc=abs(sub(sim.s.V('cs1'),sim.s.V('cs2')));if(!csDead&&!(PH===2&&!hasK()&&swOpen)&&vc>30){csHeat+=dt;if(csHeat>6){csDead=true;warn='💥 Tụ đề phù: nó đóng điện quá lâu. Phải nối qua ly tâm, và motor phải lên tốc.'}}else csHeat=Math.max(0,csHeat-dt/2);
+   const sum=abs(Fp)+abs(Fn);stall=Math.abs(n)<.1&&sum>1?stall+dt:0;if(stall>1.5)status+='Motor ù, chưa quay được. ';else if(sum>1&&Math.abs(n)<=.8)status+='Motor đang lấy đà… ';
+   else if(Math.abs(n)>.8)status+='Motor chạy '+(n>0?'cùng chiều kim đồng hồ ↻. ':'ngược chiều kim đồng hồ ↺. ');
    if(Math.max(...heat)>15&&!burnt)status+='Đang nóng, cắt điện kiểm tra!';
   }}
  const load=50+150*n*n;
@@ -394,7 +394,7 @@ function tick(){
  ampVal=a;
  if(!sim)battery();else wasI=[0,0,0];
  const[q,txt]=target();reading=txt;pos+=(q-pos)*Math.min(1,dt*18);
- if(warn)say(warn);else if(status)say(status);
+ if(warn)say(warn);else if(status)say(status);else if(!sim&&said.startsWith('Motor'))say('');
  if(gOf('bp')&&gOf('bp')===gOf('bm'))say('🔥 Chập 2 cực pin rồi, pin nóng kìa.');
 }
 coils=makeCoils();
